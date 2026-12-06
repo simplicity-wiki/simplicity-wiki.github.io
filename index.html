@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiki Simplicity RP</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="logo.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0c0c0e">
+<meta property="og:title" content="Wiki Simplicity RP">
+<meta property="og:description" content="Le règlement et les guides du serveur Simplicity RP.">
+<meta property="og:image" content="banniere.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;1,800;1,900&family=Poppins:wght@400;500;600&display=swap">
+<style>
+/* VOICE : le guide de jeu du serveur, net et direct, tutoie le joueur
+   IDEA : un wiki de documentation sous la banniere de la ville : la jetee floutee en tete de chaque page
+   PICTURE : la banniere RÈGLEMENT en accueil, son bas (jetee, plage) en bandeau de chaque page, le S chrome dans le menu
+   COLOUR and TYPE : noir mat #0c0c0e, rose Simplicity et son trait lumineux ; Montserrat 900 italique en capitales + Poppins
+   LAYOUT : menu fixe a gauche, liens en haut, article centre avec bandeau, sommaire a droite */
+:root{color-scheme:dark;--bg:#0c0c0e;--side:#101013;--panel:#151519;--row:#17171c;--row2:#1e1e24;--line:rgba(255,255,255,.07);--ink:#f4f3f6;--soft:#c7c6cd;--mute:#8f8e96;
+ --rose:#e0217c;--rose2:#ff4fa0;--glow:#ff2bd0;--ok:#34c77b;--no:#f0506e;--cond:#f2a93b;--info:#4ea3ff}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Poppins,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--rose2);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--rose2);outline-offset:2px}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mt{font-family:Montserrat,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+/* menu */
+.side{position:fixed;inset:0 auto 0 0;width:280px;display:flex;flex-direction:column;background:var(--side);border-right:1px solid var(--line);z-index:30}
+.brand{position:relative;display:flex;align-items:center;gap:12px;padding:20px 18px 8px;color:var(--ink);text-decoration:none!important}
+.brand::before{content:"";position:absolute;left:6px;top:4px;width:80px;height:80px;background:radial-gradient(circle,rgba(224,33,124,.35),transparent 70%);pointer-events:none}
+.brand img{position:relative;width:46px;height:46px;flex:none;filter:drop-shadow(0 0 10px rgba(255,43,208,.35))}
+.brand b{display:block;font:italic 900 21px/1 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.brand small{display:block;margin-top:4px;font:700 10.5px Montserrat;letter-spacing:.12em;text-transform:uppercase;color:var(--rose2)}
+.tag{padding:0 18px 14px;font-size:13px;color:var(--mute)}
+.sbtn{display:flex;align-items:center;gap:10px;margin:0 14px 14px;height:44px;padding:0 12px;border-radius:6px;background:var(--panel);border:1px solid var(--line);color:var(--mute);font-size:14px}
+.sbtn:hover{border-color:rgba(255,79,160,.45);color:var(--soft)}
+.sbtn kbd{margin-left:auto;font:600 11px Poppins;color:var(--soft);background:var(--row2);border-radius:4px;padding:2px 6px}
+.nav{flex:1;overflow:auto;padding:4px 10px 30px}
+.grp{margin:6px 0 10px}
+.grp>button{display:flex;align-items:center;gap:8px;width:100%;padding:8px;font:800 11px Montserrat;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.grp>button:hover{color:var(--soft)}
+.grp>button .ch{margin-left:auto;transition:transform .15s}.grp.shut>button .ch{transform:rotate(-90deg)}.grp.shut .items{display:none}
+.items a{position:relative;display:flex;align-items:center;gap:10px;padding:7px 10px;margin:1px 0;border-radius:5px;color:var(--soft);font-size:14px;text-decoration:none}
+.items a:hover{background:var(--panel);color:var(--ink)}
+.items a.on{background:#fff;color:#111;font-weight:600}
+.items a.on::after{content:"";position:absolute;right:10px;width:6px;height:6px;border-radius:50%;background:var(--rose);box-shadow:0 0 8px var(--glow)}
+/* haut */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:flex-end;gap:24px;height:62px;margin-left:280px;padding:0 max(3vw,16px);background:rgba(12,12,14,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top a.l{font:800 12px Montserrat;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);text-decoration:none}.top a.l:hover{color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:5px;background:linear-gradient(135deg,var(--rose),#b3125f);box-shadow:0 0 18px rgba(224,33,124,.35);color:#fff!important;font:800 12px Montserrat;letter-spacing:.08em;text-transform:uppercase;text-decoration:none!important}
+.cta:hover{box-shadow:0 0 26px rgba(255,43,208,.55)}
+.mb{display:none;width:44px;height:44px;place-items:center;border-radius:6px;background:var(--panel)}
+.mlogo{display:none;margin-right:auto}.mlogo img{display:block;filter:drop-shadow(0 0 8px rgba(255,43,208,.35))}
+/* contenu */
+.wrap{margin-left:280px;display:grid;grid-template-columns:minmax(0,1fr) 230px;max-width:1260px;background:radial-gradient(900px 380px at 30% -120px,rgba(224,33,124,.10),transparent 70%)}
+main{padding:26px clamp(16px,4vw,56px) 60px;max-width:920px;width:100%;justify-self:center}
+/* banniere d'accueil */
+.hero{position:relative;margin:0 0 26px;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,43,208,.06)}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:1812/868}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,rgba(12,12,14,.55))}
+/* bandeau des pages : le bas de la banniere (jetee et plage), sans le texte */
+.cover{position:relative;height:150px;margin:0 0 18px;border-radius:10px;overflow:hidden;border:1px solid var(--line);display:flex;align-items:flex-end}
+.cover img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:max(100%,920px);height:auto;filter:saturate(1.1)}
+.cover::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,12,14,.92) 0%,rgba(12,12,14,.65) 55%,rgba(12,12,14,.25)),linear-gradient(transparent 40%,rgba(12,12,14,.6))}
+.cover .in{position:relative;padding:18px 22px}
+.crumb{display:flex;gap:8px;align-items:center;font:800 11px Montserrat;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}.crumb b{color:#fff}
+h1{margin:8px 0 0;font:italic 900 clamp(28px,4.2vw,44px)/1.02 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
+.streak{position:relative;display:block;width:min(260px,60%);height:2px;margin:12px 0 0;background:linear-gradient(90deg,transparent,#fff 55%,var(--glow));border-radius:2px;box-shadow:0 0 10px rgba(255,43,208,.7)}
+.streak::after{content:"";position:absolute;right:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px var(--glow)}
+.lead{color:var(--soft);font-size:17px;margin:0 0 12px;max-width:68ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 22px}
+.upd,.pill{display:inline-block;padding:4px 9px;border-radius:4px;background:var(--panel);border:1px solid var(--line);font:800 10.5px Montserrat;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h2{display:flex;align-items:center;gap:12px;margin:38px 0 14px;font:italic 900 22px/1.1 Montserrat,sans-serif;text-transform:uppercase}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.prose p{color:var(--soft);margin:0 0 12px}.prose b{color:var(--ink)}
+.toc{position:sticky;top:62px;align-self:start;padding:30px 18px;font-size:13px}
+.toc h5{margin:0 0 10px;font:800 10.5px Montserrat;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.toc a{display:block;padding:4px 0 4px 10px;border-left:2px solid var(--line);color:var(--mute);text-decoration:none}.toc a:hover{color:var(--ink);border-color:var(--rose2)}
+/* regles depliables */
+.bar2{display:flex;justify-content:flex-end;margin:-8px 0 10px}
+.bar2 button{font:800 11px Montserrat;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}.bar2 button:hover{color:var(--rose2)}
+.rules{display:flex;flex-direction:column;gap:6px}
+.rules h2.sec{margin:26px 0 6px;font-size:17px}.rules h2.sec:first-child{margin-top:4px}
+.toc h6{margin:14px 0 4px;font:800 10px Montserrat;letter-spacing:.1em;text-transform:uppercase;color:var(--rose2)}
+.scroll{overflow-x:auto;margin:0 0 12px}.scroll .go{margin:0;min-width:520px}
+details.r{background:var(--row);border:1px solid transparent;border-radius:7px;transition:border-color .15s}
+details.r:hover{border-color:var(--line)}
+details.r[open]{background:var(--row2);border-color:rgba(255,79,160,.28);box-shadow:inset 3px 0 0 var(--rose)}
+details.r summary{list-style:none;display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;min-height:50px}
+details.r summary::-webkit-details-marker{display:none}
+details.r .ch{color:var(--mute);transition:transform .15s}details.r[open] .ch{transform:rotate(90deg);color:var(--rose2)}
+.num{flex:none;font:italic 900 13px Montserrat;color:var(--rose2);min-width:30px}
+.rt{font-weight:600;font-size:15px}
+.sn{margin-left:auto;flex:none;font:800 10px Montserrat;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:4px;background:rgba(255,255,255,.06);color:var(--soft);white-space:nowrap}
+.sn.s2{background:rgba(242,169,59,.14);color:var(--cond)}.sn.s3{background:rgba(240,80,110,.14);color:var(--no)}
+.rb{padding:0 18px 16px 70px;color:var(--soft);font-size:15px}.rb p{margin:0 0 10px}.rb ul{margin:0 0 10px;padding-left:18px}.rb li{margin:3px 0}.rb b{color:var(--ink)}
+.cp{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:12.5px;color:var(--mute)}.cp:hover{color:var(--rose2)}
+/* encadres */
+.co{margin:10px 0;padding:12px 16px;border-radius:6px;border-left:3px solid;font-size:14.5px;color:var(--soft)}
+.co i{display:flex;align-items:center;gap:8px;font:800 11px Montserrat;letter-spacing:.08em;text-transform:uppercase;font-style:normal;margin-bottom:4px}
+.co i span{width:18px;height:18px;border-radius:4px;display:grid;place-items:center;font:900 12px Montserrat;color:#0c0c0e}
+.co.ok{background:rgba(52,199,123,.08);border-color:var(--ok)}.co.ok i{color:var(--ok)}.co.ok i span{background:var(--ok)}
+.co.no{background:rgba(240,80,110,.08);border-color:var(--no)}.co.no i{color:var(--no)}.co.no i span{background:var(--no)}
+.co.cond{background:rgba(242,169,59,.08);border-color:var(--cond)}.co.cond i{color:var(--cond)}.co.cond i span{background:var(--cond)}
+.co.info{background:rgba(78,163,255,.08);border-color:var(--info)}.co.info i{color:var(--info)}.co.info i span{background:var(--info)}
+/* blocs */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:0 0 12px}
+.cards a{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 16px 14px;border-radius:8px;background:var(--panel);border:1px solid var(--line);color:var(--soft);text-decoration:none;font-size:14px;transition:border-color .15s,transform .15s}
+.cards a:hover{border-color:rgba(255,79,160,.5);transform:translateY(-2px)}
+.cards .d{font-size:12.5px;color:var(--mute);line-height:1.45}
+.cards .ic{width:34px;height:34px;border-radius:7px;display:grid;place-items:center;background:rgba(224,33,124,.14);color:var(--rose2)}
+.cards b{color:var(--ink);font-size:15px}
+.cards .to{margin-top:auto;display:flex;align-items:center;gap:6px;font:800 10.5px Montserrat;letter-spacing:.08em;text-transform:uppercase;color:var(--rose2)}
+.go{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:14.5px;margin:0 0 12px}
+.go td,.go th{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.go th{font:800 10.5px Montserrat;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.go td{color:var(--soft)}.go tr:last-child td{border-bottom:0}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:0 0 12px}
+.key{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:10px 12px;font-size:14px;color:var(--soft)}
+kbd.k{flex:none;min-width:40px;height:30px;display:inline-grid;place-items:center;padding:0 8px;border-radius:5px;background:#f4f3f6;color:#111;font:800 12px Montserrat;box-shadow:0 2px 0 #9b9aa2}
+.steps{counter-reset:s;display:grid;gap:8px;margin:0 0 12px}
+.steps div{counter-increment:s;display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;color:var(--soft)}
+.steps div::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:6px;display:grid;place-items:center;background:linear-gradient(135deg,var(--rose),#9e0f54);color:#fff;font:italic 900 15px Montserrat;box-shadow:0 0 12px rgba(224,33,124,.35)}
+.steps b{color:var(--ink)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:36px}
+.pn a{display:block;padding:14px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-weight:600}.pn a:hover{border-color:rgba(255,79,160,.5)}
+.pn small{display:block;font:800 10.5px Montserrat;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.pn .nx{text-align:right;grid-column:2}
+.foot{display:flex;align-items:center;gap:14px;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.foot img{width:34px;height:34px}.foot b{display:block;color:var(--ink);font:italic 900 14px Montserrat;text-transform:uppercase}
+/* recherche */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);display:none;padding:10vh 16px 16px}
+.modal.on{display:block}
+.mbox{max-width:640px;margin:0 auto;background:var(--side);border:1px solid rgba(255,79,160,.25);border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 40px rgba(224,33,124,.12)}
+.mbox label{display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line);color:var(--mute)}
+.mbox input{flex:1;height:56px;background:none;border:0;color:var(--ink);font:16px Poppins;outline:0}
+.res{max-height:56vh;overflow:auto;padding:8px}
+.res a{display:block;padding:10px 12px;border-radius:6px;color:var(--soft);text-decoration:none;font-size:14px}.res a:hover,.res a.sel{background:var(--panel)}
+.res small{display:block;font:800 10px Montserrat;letter-spacing:.08em;text-transform:uppercase;color:var(--rose2)}.res b{color:var(--ink)}
+.res .em{padding:26px;text-align:center;color:var(--mute)}
+mark{background:rgba(224,33,124,.35);color:var(--ink);border-radius:2px;padding:0 1px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--rose);padding:10px 16px;border-radius:6px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}.toast.on{opacity:1}
+@media(max-width:1180px){.wrap{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
+@media(max-width:900px){.side{transform:translateX(-100%);transition:transform .25s;box-shadow:20px 0 40px rgba(0,0,0,.5)}.side.open{transform:none}
+ .top,.wrap{margin-left:0}.top{gap:12px}.mb{display:grid}.mlogo{display:block}.top a.l{display:none}.rb{padding-left:18px}}
+@media(max-width:520px){.sn{display:none}.pn{grid-template-columns:minmax(0,1fr)}.pn .nx{grid-column:1}.cta{padding:0 12px}.cover{height:130px}.cover .in{padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<aside class="side" id="side">
+  <a class="brand" href="#accueil"><img src="logo.png" alt="" width="46" height="46"><span><b>Simplicity</b><small>Wiki · Règlement</small></span></a>
+  <div class="tag">Le guide de jeu du serveur.</div>
+  <button class="sbtn" id="sb"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Rechercher<kbd>Ctrl K</kbd></button>
+  <nav class="nav" id="nav" aria-label="Chapitres"></nav>
+</aside>
+<header class="top">
+  <button class="mb" id="mb" aria-label="Ouvrir le menu"><svg class="i" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="mlogo" href="#accueil" aria-label="Accueil"><img src="logo.png" alt="" width="34" height="34"></a>
+  <a class="l" href="https://discord.gg/SimplicityV">Notre Discord</a>
+  <a class="l" href="#tickets">Support</a>
+  <a class="l" href="#soutien">Soutenir le serveur</a>
+  <a class="cta" href="#premiers-pas">Bien débuter <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</header>
+<div class="wrap">
+  <main id="main"></main>
+  <aside class="toc" id="toc"></aside>
+</div>
+<div class="modal" id="modal"><div class="mbox"><label><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Chercher une règle, un mot…" autocomplete="off"></label><div class="res" id="res"></div></div></div>
+<div class="toast" id="toast">Lien copié</div>
+<script>
+{
+// ─── icones (traits) ───
+const IC = {
+ home: '<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>', book: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
+ flag: '<path d="M5 21V4h11l-2 4 2 4H5"/>', shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>', check: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+ abc: '<path d="M4 18l4-12 4 12M5.5 14h5M15 8h4l-4 10h4"/>', ban: '<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>', ticket: '<path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14 7v12"/>',
+ scale: '<path d="M12 4v16M6 8l-3 7h6zM18 8l-3 7h6zM6 8h12"/>', siren: '<path d="M7 18v-6a5 5 0 0 1 10 0v6M5 18h14v3H5zM12 3v2M4 7l1.5 1M20 7l-1.5 1"/>',
+ brief: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 12h18"/>', key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/>',
+ mask: '<path d="M3 8c3-2 15-2 18 0 0 6-3 10-9 10S3 14 3 8z"/><path d="M8 11h2M14 11h2"/>', users: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 4 6"/>',
+ vault: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5V7M15.5 12H17"/>', heart: '<path d="M12 20s-8-4.5-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 10-8 10z"/>',
+ chev: '<path d="M9 6l6 6-6 6"/>', down: '<path d="M6 9l6 6 6-6"/>',
+ link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>', help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
+ keyb: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>', card: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 16.5a3.5 3.5 0 0 1 7 0M15 10h3M15 13h3"/>',
+ bank: '<path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>', car: '<path d="M5 15l1.5-5h11L19 15M3 15h18v4H3zM7 19v1.5M17 19v1.5"/>',
+ phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>', fish: '<path d="M3 12c3-4.5 7-6 11-6 2.5 0 4.6 1 6 2.4-1.4 1.4-3.5 3.6-6 3.6M3 12c3 4.5 7 6 11 6 2.5 0 4.6-1 6-2.4M3 12l-1.5-3M3 12l-1.5 3"/>',
+ safe: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>', skull: '<path d="M12 3a7 7 0 0 0-7 7c0 2.6 1.4 4.2 3 5v3h8v-3c1.6-.8 3-2.4 3-5a7 7 0 0 0-7-7z"/><path d="M9.5 11h.01M14.5 11h.01M10 18v2M14 18v2"/>',
+ video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/>',
+ gov: '<path d="M3 21h18M5 21V10M19 21V10M9 21v-7h6v7M2 10l10-6 10 6"/>', wrench: '<path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L11 18.8a2 2 0 0 1-2.8-2.8z"/>',
+ food: '<path d="M4 11h16M5 11a7 4.5 0 0 1 14 0M4 14.5h16M5 14.5v1a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-1"/>', target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+ hostage: '<circle cx="12" cy="7" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0M8 14l8 4M16 14l-8 4"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+};
+const I = (n) => `<svg class="i" viewBox="0 0 24 24">${IC[n]}</svg>`;
+// encadres : ok = autorise, no = interdit, cond = sous conditions, info = a savoir
+const CO = { ok: ['✓', 'Autorisé'], no: ['✕', 'Interdit'], cond: ['!', 'Sous conditions'], info: ['i', 'À savoir'] };
+const co = (k, t) => `<div class="co ${k}"><i><span>${CO[k][0]}</span>${CO[k][1]}</i>${t}</div>`;
+const S1 = [1, 'Avertissement'], S2 = [2, 'Jail ou kick'], S3 = [3, 'Ban'];
+const ul = (...x) => `<ul>${x.map((v) => `<li>${v}</li>`).join('')}</ul>`;
+const tbl = (head, rows) => `<div class="scroll"><table class="go"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td>${i ? c : `<b>${c}</b>`}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+const DOC = [
+ { g: 'Accueil', ic: 'home', pages: [
+  { id: 'accueil', ic: 'home', t: "Bienvenue", lead: "La porte d'entrée du wiki : ce qu'on y trouve et où aller selon ce que tu cherches.", blocks: [
+   `<div class="prose"><p>Bienvenue sur le wiki de <b>Simplicity RP</b>. Tu y trouveras le règlement complet, des guides pour bien démarrer et la marche à suivre quand quelque chose ne va pas.</p><p>Tout ce qui est écrit ici s'applique à chaque joueur dès sa première connexion. Ne pas avoir lu une règle ne dispense pas de la respecter.</p></div>`,
+   `<h2>Où aller selon ton besoin</h2><div class="cards">${[
+    ['flag', 'Je commence à jouer', 'premiers-pas', 'Premiers pas'],
+    ['check', 'Les règles de tous les jours', 'regles-generales', 'Règles générales'],
+    ['abc', 'Comprendre un mot : NoFear, freekill…', 'notions', 'Lexique RP'],
+    ['ticket', 'Signaler un joueur ou un souci', 'tickets', 'Tickets'],
+    ['bank', 'Avoir ma carte bancaire', 'banque', 'Banque et carte'],
+    ['key', 'Acheter ou louer un logement', 'logement', 'Se loger'],
+    ['shield', 'Je suis dans la police', 'lspd', 'LSPD et BCSO'],
+    ['mask', 'Jouer dans l\'illégal', 'illegal', 'RP illégal'],
+   ].map((c) => `<a href="#${c[2]}"><span class="ic">${I(c[0])}</span><b>${c[1]}</b><span class="to">${c[3]} ${I('chev')}</span></a>`).join('')}</div>`,
+   `<h2>Toutes les catégories</h2>`, 'CATS',
+   `<h2>Les cinq règles d'or</h2><div class="steps"><div><span><b>Ton personnage d'abord.</b> Tu joues une vraie personne, avec une histoire, des peurs et des limites.</span></div><div><span><b>Ta vie compte.</b> Face à une arme, tu réagis comme un humain, pas comme un héros de film.</span></div><div><span><b>Le HRP reste HRP.</b> Discord, stream ou ami : rien de tout ça n'existe pour ton personnage.</span></div><div><span><b>Le jeu de l'autre compte autant que le tien.</b> Laisse-lui toujours une chance de répondre.</span></div><div><span><b>Un souci se règle en ticket.</b> Jamais en pleine scène, jamais en vocal.</span></div></div>` ] },
+  { id: 'comment-lire', ic: 'book', t: "Comment lire ce wiki", lead: "Les numéros, les couleurs et les outils du wiki, en deux minutes.", blocks: [
+   `<h2 style="margin-top:8px">Les articles</h2><div class="prose"><p>Chaque règle a un numéro : <b>12.3</b> veut dire « page 12, règle 3 ». En ticket ou en jeu, le staff peut te renvoyer vers un article précis. Le bouton <b>Copier le lien</b>, sous chaque règle, donne un lien qui ouvre directement cette règle.</p><p>À droite de chaque règle, une pastille donne la sanction habituelle : <span class="sn" style="margin:0 2px">Avertissement</span> <span class="sn s2" style="margin:0 2px">Jail ou kick</span> <span class="sn s3" style="margin:0 2px">Ban</span>. Le barème complet est dans <a href="#sanctions">Sanctions</a>.</p></div>`,
+   `<h2>Le code couleur</h2><div class="prose"><p>Quatre encadrés reviennent dans tout le wiki. Leur couleur suffit à comprendre d'un coup d'œil.</p></div>${co('ok', 'Ce comportement est permis, sans condition.')}${co('no', 'Ce comportement est interdit et expose à une sanction.')}${co('cond', 'Permis, mais seulement si les conditions décrites sont réunies.')}${co('info', 'Une précision, un exemple ou un chiffre. Ce n\'est pas une règle en soi.')}`,
+   `<h2>Chercher</h2><div class="keys"><div class="key"><kbd class="k">Ctrl K</kbd>Chercher une règle ou un mot dans tout le wiki</div><div class="key"><kbd class="k">↑ ↓</kbd>Choisir un résultat</div><div class="key"><kbd class="k">Entrée</kbd>Ouvrir la règle</div></div>`,
+   `<h2>Les mises à jour</h2><div class="prose"><p>Le règlement évolue. La date de mise à jour est en haut de chaque page : relis-le de temps en temps. Une règle qui n'est pas écrite ne veut pas dire que tout est permis ; en cas de doute, demande en ticket.</p></div>` ] },
+  { id: 'le-serveur', ic: 'map', t: "Le serveur", lead: "Une ville dont l'économie est tenue par les joueurs : métiers, entreprises, logements et services publics.", blocks: [
+   `<div class="prose"><p>Simplicity, c'est un RP sérieux mais accessible : pas besoin d'être un vétéran pour s'amuser, mais chacun joue le jeu.</p></div><div class="steps"><div><span><b>Une économie de joueurs.</b> Les entreprises sont dirigées par des joueurs et paient les salaires avec leur caisse.</span></div><div><span><b>Des services tenus par des joueurs.</b> Police, secours et gouvernement sont joués, pas simulés.</span></div><div><span><b>Des métiers pour tous.</b> Les métiers libres se lancent sans attendre de recrutement.</span></div><div><span><b>Une vraie vie de quartier.</b> Logements, banques, téléphone, papiers : tout se fait en jeu.</span></div></div>`,
+   `<h2>Le staff</h2><div class="prose"><p>Le staff fait respecter ce règlement et t'aide quand ça coince. Il ne joue pas contre toi. Pour le contacter : un ticket sur le Discord, avec les détails et une preuve si tu en as une.</p></div>` ] },
+  { id: 'faq', ic: 'help', unit: 'questions', t: "Questions fréquentes", lead: "Les réponses aux questions qu'on nous pose le plus.", arts: [
+   { t: "Comment contacter le staff ?", s: null, b: `<p>Par un ticket sur le Discord. Explique ce qui se passe, avec l'heure et une preuve si tu en as une. Voir <a href="#tickets">Tickets</a>.</p>` },
+   { t: "J'ai été sanctionné et je ne suis pas d'accord", s: null, b: `<p>Ouvre un ticket, une seule fois, calmement, avec ta version des faits. La décision qui suit est définitive.</p>` },
+   { t: "J'ai perdu des objets ou de l'argent à cause d'un bug", s: null, b: `<p>Ouvre un ticket avec un clip ou une capture. Sans preuve, le staff ne peut rien rendre.</p>` },
+   { t: "Le jeu charge mal ou affiche une ancienne version", s: null, b: `<p>Vide ton cache FiveM : voir <a href="#vider-cache">Vider son cache</a>. Si ça ne suffit pas, <a href="#verifier-gta">vérifie tes fichiers GTA</a>.</p>` },
+   { t: "Où est ma carte bancaire ?", s: null, b: `<p>Au point relais ou au locker que tu as choisi à la banque. Le code de retrait est sur ton téléphone, dans l'appli Simplicity Locker. Voir <a href="#banque">Banque et carte</a>.</p>` },
+   { t: "Comment trouver un travail ?", s: null, b: `<p>Lance un métier libre tout de suite, ou dépose ta candidature à l'accueil d'une entreprise. Voir <a href="#metiers-libres">Métiers libres</a>.</p>` },
+   { t: "Puis-je changer l'apparence de mon personnage ?", s: null, b: `<p>Non, sauf s'il est bugué ou avec l'accord d'un gérant.</p>` },
+   { t: "Comment avoir le rôle Soutien ?", s: null, b: `<p>Mets le tag du serveur sur ton profil Discord. Voir <a href="#soutien">Soutenir le serveur</a>.</p>` },
+  ]},
+ ]},
+ { g: 'Débuter sur le serveur', ic: 'flag', pages: [
+  { id: 'premiers-pas', ic: 'flag', t: "Premiers pas", lead: "Tes premières heures en ville, dans le bon ordre.", blocks: [
+   `<div class="steps"><div><span><b>Fais ta carte d'identité</b> au photomaton. La première est gratuite. <a href="#identite">Le guide</a></span></div><div><span><b>Ouvre ton compte</b> au guichet de la banque. Ta carte t'attend ensuite au point relais ou au locker choisi. <a href="#banque">Le guide</a></span></div><div><span><b>Trouve un travail.</b> Les métiers libres se lancent tout de suite ; les entreprises recrutent à leur accueil. <a href="#metiers-libres">Le guide</a></span></div><div><span><b>Passe ton permis</b> à l'auto-école. <a href="#permis">Le guide</a></span></div><div><span><b>Trouve un toit.</b> L'agence immobilière vend et loue des logements. <a href="#logement">Le guide</a></span></div></div>`,
+   `<h2>Ton personnage</h2><div class="prose"><p>Choisis un nom crédible et une histoire simple, que tu feras grandir en jeu.</p></div>${co('no', 'Un nom de célébrité, de personnage connu ou une blague (« Jean Bon », « Elon Musk »).')}${co('info', 'Ton personnage n\'a pas besoin d\'être exceptionnel pour être intéressant : ce sont ses choix qui comptent.')}` ] },
+  { id: 'touches', ic: 'keyb', t: "Touches et commandes", lead: "Les touches et commandes à connaître dès ton arrivée.", blocks: [
+   `<h2 style="margin-top:8px">Touches</h2><div class="keys"><div class="key"><kbd class="k">E</kbd>Interagir : portes, guichets, caisses, panneaux</div><div class="key"><kbd class="k">ALT</kbd>Viser une personne ou un objet pour voir les actions</div><div class="key"><kbd class="k">F2</kbd>Inventaire</div><div class="key"><kbd class="k">F5</kbd>Menu personnel</div><div class="key"><kbd class="k">F6</kbd>Menu de ton métier (service, factures, entreprise)</div><div class="key"><kbd class="k">F7</kbd>Menu de ton gang, sinon tes factures</div><div class="key"><kbd class="k">K</kbd>Coffre du véhicule</div><div class="key"><kbd class="k">U</kbd>Verrouiller ou ouvrir ton véhicule</div></div>`,
+   `<h2>Commandes</h2><div class="keys"><div class="key"><kbd class="k">/me</kbd>Décrire une action de ton personnage</div><div class="key"><kbd class="k">/biens</kbd>Tes logements, locations et contrats</div><div class="key"><kbd class="k">/cles</kbd>Tes clés de véhicules</div><div class="key"><kbd class="k">/factures</kbd>Tes factures à payer</div></div>${co('info', 'Les touches se changent dans les paramètres de GTA, rubrique FiveM.')}` ] },
+  { id: 'identite', ic: 'card', t: "Carte d'identité", lead: "Ta carte d'identité se fait au photomaton, avec une vraie photo de ton personnage.", blocks: [
+   `<div class="steps"><div><span><b>Va au photomaton</b> et vise-le avec <kbd class="k" style="height:24px;min-width:34px">ALT</kbd>. Ton personnage entre dans la cabine.</span></div><div><span><b>Prends ta photo.</b> Tourne la tête, règle la hauteur, choisis une expression. Tu as trois essais.</span></div><div><span><b>Remplis le formulaire</b> : taille, nationalité, lieu de naissance, puis signe à la souris. Ton nom et ta date de naissance sont déjà remplis.</span></div><div><span><b>Paie et récupère ta carte</b> tout de suite.</span></div></div>`,
+   `${co('info', 'La première carte est gratuite. Une nouvelle carte coûte 50 $ et a un nouveau numéro : l\'ancienne n\'est plus valable.')}${co('ok', 'Montrer ta carte à quelqu\'un : vise-le avec ALT, puis « Montrer ma carte d\'identité ».')}${co('no', 'Donner, vendre ou jeter ta carte : elle reste à toi.')}${co('info', 'La police en service peut contrôler ton identité et voir ta photo.')}` ] },
+  { id: 'banque', ic: 'bank', t: "Banque et carte", lead: "Ouvrir un compte, récupérer sa carte et gérer son argent.", blocks: [
+   `<h2 style="margin-top:8px">Ouvrir un compte</h2><div class="steps"><div><span><b>Va au guichet</b> de la banque et ouvre ton compte.</span></div><div><span><b>Choisis où recevoir ta carte</b> : un point relais ou un locker Simplicity Relais.</span></div><div><span><b>Attends la préparation.</b> Quand la carte arrive, ton téléphone te prévient avec un code de retrait à 6 chiffres.</span></div><div><span><b>Récupère-la</b> : au locker, tape ton code sur l'écran, le casier s'ouvre, et tu choisis le code secret de la carte (4 chiffres).</span></div></div>`,
+   `<h2>Au quotidien</h2><div class="prose"><p>Au guichet, tu peux tout faire sans carte : déposer, retirer, faire des virements, ouvrir un livret qui rapporte des intérêts. Seuls les distributeurs demandent la carte et son code.</p></div>${co('info', 'Une carte qui n\'est pas récupérée repart à la banque au bout de quelques jours : tu la récupères alors à n\'importe quel guichet.')}${co('info', 'Le patron d\'une entreprise peut commander des cartes pour ses employés, liées au compte de l\'entreprise.')}${co('no', 'Donner ton code à quelqu\'un ou te faire voler ta carte par « oubli » : la banque ne rembourse pas.')}` ] },
+  { id: 'permis', ic: 'car', t: "Permis de conduire", lead: "Le permis se passe à l'auto-école, puis se récupère au locker.", blocks: [
+   `<div class="steps"><div><span><b>Va à l'auto-école</b> et inscris-toi au bureau.</span></div><div><span><b>Passe l'examen</b> : suis le parcours avec la voiture de l'auto-école.</span></div><div><span><b>Récupère ton permis</b> au locker : le code de retrait arrive sur ton téléphone.</span></div></div>${co('ok', 'Montrer ton permis lors d\'un contrôle.')}${co('no', 'Le donner ou le prêter : il est à ton nom.')}${co('info', 'Conduire sans permis reste possible en RP… avec les conséquences que la police choisira.')}` ] },
+  { id: 'telephone', ic: 'phone', t: "Téléphone", lead: "Ton téléphone te prévient de tout ce qui t'arrive : argent, travail, colis, logement.", blocks: [
+   `<div class="prose"><p>Salaire, virements, factures, nouvelles de ton entreprise, colis arrivés, logement : tout arrive en notification sur ton téléphone. Rangé, il sort un instant de ta poche pour te montrer la notification.</p><p>Les réponses immédiates (« trop loin », « montant invalide ») et les consignes de travail restent en bas à gauche de l'écran.</p></div>`,
+   `<h2>L'appli Simplicity Locker</h2><div class="prose"><p>Elle rassemble tout ce qui t'attend dans les lockers : carte bancaire, permis, colis dont tu as reçu le code.</p></div><div class="keys"><div class="key">Tes codes de retrait, avec le GPS du locker</div><div class="key">« Mes dépôts » : qui a récupéré quoi, et quand</div><div class="key">Envoyer un code à un autre numéro</div><div class="key">La liste de tous les lockers</div></div>${co('info', 'Sans téléphone sur toi, les notifications s\'affichent en bas à gauche.')}` ] },
+  { id: 'metiers-libres', ic: 'fish', t: "Métiers libres", lead: "Pêche, chasse, mine, bûcheron : des métiers que tu lances seul, sans être recruté.", arts: [
+   { t: "Comment ça marche", s: null, b: `<p>Prends ton matériel, va dans une zone prévue pour ce métier, récolte, puis vends au comptoir qui correspond (le poissonnier du port pour la pêche, par exemple).</p>` },
+   { t: "Les zones", s: S1, b: `<p>Chaque métier a ses zones, dessinées par le staff. Hors de ces zones, tu ne récoltes rien.</p>` },
+   { t: "Le classement", s: null, b: `<p>Un classement de la semaine met en avant les meilleurs dans chaque métier. Vise la première place.</p>` },
+   { t: "Pas de récolte automatique", s: S3, b: `${co('no', 'Macro, script ou récolte en étant absent (AFK).')}` },
+   { t: "Respect des autres", s: S1, b: `${co('no', 'Bloquer une zone pour empêcher les autres de récolter.')}` },
+   { t: "Zones de récolte protégées", s: S2, b: `${co('no', 'Braquer quelqu\'un sur un point de récolte légal.')}` },
+  ]},
+  { id: 'logement', ic: 'key', t: "Se loger", lead: "Acheter, louer ou vendre un logement passe par l'agence immobilière.", arts: [
+   { h: "Le guide" },
+   { t: "Trouver un bien", s: null, b: `<p>La vitrine de l'agence montre tous les biens à vendre et à louer, avec leur prix. Devant chaque bien, un panneau « À vendre » ou « À louer » : appuie sur <b>E</b> pour contacter l'agence.</p>` },
+   { t: "Visiter", s: null, b: `<p>Demande une visite à l'heure qui te va : un agent te la confirme, te fait visiter, puis te propose le contrat.</p>` },
+   { t: "Signer", s: null, b: `<p>Le contrat s'affiche à l'écran : tu le signes, le paiement se fait et tu reçois les clés tout de suite.</p>${co('info', 'Si aucun agent n\'est en service, tu peux acheter directement à la porte d\'un logement de l\'État.')}` },
+   { t: "Les loyers", s: null, b: `${co('info', 'Le loyer est prélevé chaque semaine. Compte vide : 3 jours pour payer, sinon le bail est résilié, la caution gardée et la serrure changée.')}` },
+   { t: "Vendre ton logement", s: null, b: `<p>Passe par l'agence : elle le met en vente pour toi (mandat), ou te le rachète tout de suite. La commande <b>/biens</b> regroupe tes logements, tes locations et tes contrats.</p>` },
+   { h: "Les règles" },
+   { t: "Fuir chez soi", s: S2, b: `${co('no', 'Te réfugier chez toi pour fuir une scène en cours.')}` },
+   { t: "Les clés", s: null, b: `${co('info', 'Les clés données à d\'autres joueurs le sont à tes risques.')}` },
+  ]},
+ ]},
+ { g: 'Bases du RP', ic: 'shield', pages: [
+  { id: 'regles-generales', ic: 'check', t: "Règles générales", lead: "Les règles de base, valables pour tout le monde et à tout moment.", arts: [
+   { t: "Rester dans son personnage", s: S1, b: `<p>En jeu, tu parles et tu agis comme ton personnage. Le HRP se limite au strict nécessaire et se règle en ticket.</p>${co('no', '« Attends, je reviens, ma mère m\'appelle » au milieu d\'une scène.')}` },
+   { t: "Pneus crevés", s: S1, b: `<p>Avec plus de deux pneus à plat, une voiture ne roule plus : tu t'arrêtes et tu la fais réparer. Sur une moto, un seul pneu crevé suffit à l'immobiliser.</p>${co('ok', 'Abandonner le véhicule et finir à pied, ou appeler un mécanicien.')}` },
+   { t: "Porter quelqu'un", s: S1, b: `${co('no', 'Prendre le volant en portant une personne, porter quelqu\'un sur une moto, ou se cacher dans le coffre d\'un véhicule.')}` },
+   { t: "Double vocal", s: S2, b: `<p>Pendant que tu joues, aucune information du jeu ne passe par un vocal extérieur à FiveM.</p>${co('no', 'Donner ta position, ou celle d\'un autre joueur, sur Discord.')}` },
+   { t: "Caméra libre", s: S2, b: `<p>Ce que ton personnage ne voit pas, tu ne le sais pas.</p>${co('no', 'Tourner la caméra pour regarder derrière un mur, au coin d\'une rue ou à l\'intérieur d\'un bâtiment, puis t\'en servir.')}` },
+   { t: "Reconnaître un joueur", s: S2, b: `<p>La voix HRP, le pseudo ou la façon de jouer ne suffisent jamais à reconnaître quelqu'un.</p>${co('cond', 'Le reconnaître grâce à ce que ton personnage voit vraiment : visage, tenue, attitude. Pour une personne masquée, voir <a href="#illegal">Règles de l\'illégal</a>.')}` },
+   { t: "Absence (AFK)", s: S1, b: `${co('no', 'T\'absenter au milieu d\'une scène ou dans un endroit risqué. Un AFK qui sert à esquiver une scène compte comme une fuite.')}${co('ok', 'Quelques minutes d\'absence à l\'abri, chez toi ou dans un lieu calme.')}` },
+   { t: "Déconnexion", s: S3, b: `${co('no', 'Quitter le jeu pour échapper à une situation : contrôle de police, poursuite, scène illégale.')}${co('info', 'Crash ou coupure : reconnecte-toi dès que possible et préviens par ticket.')}` },
+   { t: "Commande /me", s: S1, b: `<p>/me décrit une action de ton personnage, et rien d'autre.</p>${co('no', 'S\'en servir pour parler HRP, se plaindre ou glisser des informations aux autres.')}` },
+   { t: "Répondre au HRP par le HRP", s: S2, b: `<p>Si quelqu'un enfreint les règles contre toi, tu ne fais pas pareil : tu joues la scène et tu ouvres un ticket ensuite.</p>${co('no', 'Abattre quelqu\'un qui vient de te tirer dessus sans raison.')}` },
+   { t: "Le dialogue d'abord", s: S1, b: `<p>Préfère toujours l'échange à la violence : il laisse une porte de sortie à l'autre et ouvre de nouvelles scènes.</p>` },
+   { t: "Tirer sans raison", s: S3, b: `${co('no', 'Ouvrir le feu en ville sans aucune raison RP (freeshoot).')}` },
+   { t: "Changer de tenue en scène", s: S2, b: `${co('no', 'Changer de vêtements ou retirer ton sac pendant une scène.')}` },
+   { t: "Arnaques", s: S3, b: `${co('no', 'Arnaquer un joueur : fausse vente d\'armes, de logement, de drogue ou de quoi que ce soit.')}` },
+   { t: "Mettre ses biens à l'abri", s: S3, b: `${co('no', 'Cacher tes objets, ton argent ou tes armes (logement, entreprise, mallette…) pour ne pas les perdre lors d\'une arrestation, d\'un braquage ou d\'une mort RP.')}` },
+   { t: "Voler en rase-motte", s: S1, b: `${co('no', 'Survoler la ville à basse altitude ou te poser en plein centre-ville avec un hélicoptère ou un avion.')}` },
+   { t: "Contenu choquant", s: S3, b: `${co('no', 'Publier en jeu (réseaux sociaux du téléphone, affiches…) des images ou propos sexuels, religieux, homophobes ou haineux, ou accuser quelqu\'un de pédophilie.')}` },
+   { t: "Scènes intimes", s: S3, b: `${co('cond', 'Seulement entre joueurs d\'accord, à l\'abri des regards, et suggérées plutôt que montrées.')}${co('no', 'Toute scène de viol ou dégradante. Ban définitif.')}` },
+  ]},
+  { id: 'notions', ic: 'abc', t: "Lexique RP", lead: "Les mots utilisés dans ce wiki et dans les tickets. À connaître avant de jouer.", arts: [
+   { h: "Jouer juste" },
+   { t: "RP et HRP", s: null, b: `<p>Le <b>RP</b>, c'est tout ce que vit ton personnage. Le <b>HRP</b>, c'est ce qui concerne le joueur derrière l'écran. Les deux ne se mélangent pas.</p>` },
+   { t: "Cohérence RP", s: null, b: `<p>Ton personnage agit de façon logique et crédible, selon son histoire, sa situation et la ville où il vit. C'est ce qui garde l'immersion pour tout le monde.</p>` },
+   { t: "Mass RP", s: S1, b: `<p>Los Santos compte des millions d'habitants, même si on ne voit que les joueurs connectés. Certains lieux sont donc toujours fréquentés, habités ou surveillés.</p>${co('no', 'Envahir un quartier résidentiel, un commissariat, l\'hôpital ou un bâtiment officiel comme s\'il était vide.')}` },
+   { t: "Fair-play", s: S1, b: `<p>Une scène réussie est agréable pour tous ses participants, pas seulement pour toi. Tu appliques les règles honnêtement et tu cherches l'équilibre.</p>${co('no', 'Partir en moto dans la montagne sous un prétexte bancal, juste pour échapper à une scène.')}` },
+   { t: "Win RP", s: S1, b: `<p>Vouloir gagner chaque scène à tout prix, sans jamais accepter de perdre. Le RP, c'est aussi assumer les échecs et leurs conséquences.</p>` },
+   { h: "La peur et la douleur" },
+   { t: "NoFear", s: S2, b: `<p>Ne pas jouer la peur alors que la situation l'impose. Même un criminel endurci tient à sa vie.</p>${co('no', 'Refuser de coopérer, ou sortir une arme, quand on te braque.')}` },
+   { t: "NoPain", s: S2, b: `<p>Ignorer la douleur et les séquelles. Un accident, une chute ou un coup ont des conséquences sur ton personnage.</p>${co('no', 'Repartir en courant après un accident à grande vitesse.')}` },
+   { t: "Fear Police", s: S2, b: `<p>La police est une autorité puissante. Face à elle, ton personnage se montre prudent et mesure les risques.</p>` },
+   { h: "Tricher avec le jeu" },
+   { t: "Powergaming", s: S2, b: `<p>Faire une action impossible dans la vraie vie, ou ignorer les limites du corps humain.</p>${co('no', 'Continuer à te battre après une chute grave ou un choc violent.')}` },
+   { t: "Métagaming", s: S2, b: `<p>Se servir en jeu d'une information obtenue hors du jeu : discussion HRP, salon Discord, stream, message privé.</p>` },
+   { t: "Streamhack", s: S3, b: `<p>Regarder le stream d'un autre joueur pour savoir où il est ou ce qu'il prépare.</p>${co('no', 'Suivre quelqu\'un en te guidant sur son live pour l\'intercepter.')}` },
+   { t: "Use bug", s: S3, b: `<p>Exploiter volontairement un bug ou une mécanique pour en tirer un avantage.</p>${co('no', 'Lancer une émote pour annuler une animation ou contourner une contrainte du jeu.')}` },
+   { t: "Bunny hop", s: S1, b: `<p>Sauter en boucle pour aller plus vite ou esquiver. Utilisé pour gagner un avantage, c'est du powergaming.</p>` },
+   { t: "Chicken run", s: S2, b: `<p>Zigzaguer de gauche à droite pour éviter les balles de façon irréaliste.</p>` },
+   { h: "La violence" },
+   { t: "Freekill", s: S3, b: `<p>Tuer sans raison RP, sans contexte ni scène avant. Chaque meurtre doit reposer sur une raison claire et construite.</p>` },
+   { t: "Revenge kill", s: S3, b: `<p>Se venger de ceux qui t'ont mis à terre, sans autre raison RP. Voir <a href="#coma-mort">la New Life Rule</a>.</p>` },
+   { t: "Carkill", s: S3, b: `<p>Foncer volontairement sur quelqu'un avec un véhicule pour le blesser ou le tuer. Un véhicule n'est jamais une arme sans raison RP très solide.</p>` },
+   { t: "Drive-by", s: S2, b: `<p>Tirer depuis un véhicule en mouvement, conducteur ou passager. C'est très encadré et ne doit pas servir à abattre quelqu'un de façon irréaliste.</p>` },
+   { t: "Force RP", s: S2, b: `<p>Imposer une scène à quelqu'un sans lui laisser de réaction possible. L'autre joueur doit toujours pouvoir répondre de façon crédible.</p>` },
+   { t: "Copbait et gangbait", s: S2, b: `<p>Provoquer la police ou un gang sans raison RP pour déclencher une poursuite ou une scène.</p>${co('no', 'Passer et repasser devant le commissariat pour forcer une course-poursuite.')}` },
+   { t: "Free loot", s: S2, b: `<p>Fouiller quelqu'un sans qu'aucune scène n'ait eu lieu avant.</p>` },
+  ]},
+  { id: 'codes-rp', ic: 'chat', unit: 'expressions', t: "Parler HRP en RP", lead: "Quand il faut parler d'un souci technique en pleine scène, on utilise des mots codés qui restent dans l'univers.", intro: `${co('info', 'Ces expressions remplacent le vocabulaire HRP. Tout le monde les comprend, et la scène continue.')}`, arts: [
+   { t: "« J'ai mal au crâne »", s: null, b: `<p>Mon jeu a planté, ou j'ai un problème d'affichage.</p>` },
+   { t: "« J'ai un chat dans la gorge »", s: null, b: `<p>J'ai un problème de micro.</p>` },
+   { t: "« Je vais faire une sieste »", s: null, b: `<p>Je me déconnecte et je reviens tout de suite.</p>` },
+   { t: "« Je rentre dormir »", s: null, b: `<p>Je quitte le serveur pour la soirée.</p>` },
+   { t: "« Je suis dans la lune »", s: null, b: `<p>Je suis absent quelques instants (AFK).</p>` },
+   { t: "« Les anges »", s: null, b: `<p>Le staff. « J'appelle les anges » : j'ouvre un ticket ou je demande l'aide du staff.</p>` },
+   { t: "« Une tempête approche »", s: null, b: `<p>Le serveur va redémarrer.</p>` },
+   { t: "« Il a fait un tour de magie »", s: null, b: `<p>Ce joueur s'est téléporté, ou sa position a bugué.</p>` },
+   { t: "« Je suis tombé dans un trou »", s: null, b: `<p>Je suis passé sous la carte.</p>` },
+   { t: "« Je porte une caméra »", s: null, b: `<p>J'enregistre la scène, ou je suis en live.</p>` },
+   { t: "« Parler une langue étrangère »", s: null, b: `<p>Parler HRP. « Arrête de parler chinois » : reviens dans le RP.</p>` },
+   { t: "« On m'a retiré mon passeport »", s: null, b: `<p>J'ai été banni.</p>` },
+  ]},
+  { id: 'zones-safe', ic: 'safe', t: "Zones safe", lead: "Des lieux où personne ne craint pour sa vie ni pour ses affaires.", arts: [
+   { t: "Les zones safe", s: null, b: `<p>Hôpital, commissariat, banques, points relais et lockers, mairie et photomaton sont des zones safe, à l'intérieur comme juste devant.</p>` },
+   { t: "Ce qui y est interdit", s: S3, b: `${co('no', 'Agression, enlèvement, vol, drive-by, arme sortie, et toute action illégale ou violente.')}` },
+   { t: "S'y réfugier", s: S3, b: `${co('no', 'Courir en zone safe pour échapper à une scène en cours.')}` },
+   { t: "Guetter la sortie", s: S3, b: `${co('no', 'Attendre quelqu\'un à la sortie d\'une zone safe pour le braquer ou l\'attaquer.')}` },
+   { t: "Mass RP", s: S1, b: `<p>Ces lieux sont toujours fréquentés : on y reste calme et crédible, même hors de toute scène.</p>` },
+  ]},
+  { id: 'coma-mort', ic: 'skull', t: "Coma et mort RP", lead: "Ce qui arrive à ton personnage quand il tombe, et ce qu'il en garde.", arts: [
+   { t: "Le coma", s: null, b: `<p>À terre, ton personnage tombe dans le coma. Tu peux appeler les secours et attendre qu'ils arrivent.</p>${co('info', 'Au bout de 5 minutes, tu peux réapparaître à l\'hôpital contre 500 $ de frais.')}` },
+   { t: "New Life Rule", s: S3, b: `<p>Après un coma ou une mort RP, ton personnage oublie tout ce qui l'y a mené. Il ne se souvient de rien et ne retourne pas sur la scène.</p>${co('no', 'Revenir sur les lieux de la fusillade où tu viens d\'être abattu.')}` },
+   { t: "Arrêt de travail", s: S2, b: `<p>Un secouriste peut te donner un arrêt de travail (ATA) jusqu'à 10 minutes : tu restes calme pendant ce temps. Il ne se négocie pas.</p>` },
+   { t: "La mort RP", s: null, b: `${co('cond', 'La mort définitive d\'un personnage, seulement avec l\'accord du staff : à la demande du joueur, ou en sanction d\'un abus grave.')}<p>Pour tuer définitivement le personnage d'un autre, il faut de vraies raisons et un dossier solide, envoyé en ticket. Les gérants valident la scène avant.</p>` },
+   { t: "Donner ses biens avant de mourir", s: S3, b: `${co('no', 'Donner tes objets, ton argent ou tes armes avant une mort RP annoncée. Ban définitif.')}` },
+   { t: "Le wipe", s: null, b: `<p>Recommencer un nouveau personnage, par choix RP ou après une mort RP. Tout ce que possédait l'ancien personnage en jeu est perdu.</p>` },
+   { t: "Une seconde vie", s: S2, b: `${co('no', 'Après un wipe, recréer le même personnage (même nom, même histoire), ou reconnaître les gens que connaissait l\'ancien.')}` },
+   { t: "Changer d'apparence", s: S2, b: `${co('no', 'Modifier l\'apparence de ton personnage après sa création.')}${co('cond', 'Seulement si ton personnage est bugué, ou avec l\'accord d\'un gérant.')}` },
+  ]},
+ ]},
+ { g: 'Règlement HRP', ic: 'ban', pages: [
+  { id: 'hrp', ic: 'ban', t: "Règlement HRP", lead: "Ton comportement en tant que joueur, en jeu comme hors jeu.", arts: [
+   { h: "Triche" },
+   { t: "Logiciels et modifications", s: S3, b: `${co('no', 'Tout ce qui modifie le jeu pour gagner un avantage : no recoil, no bush, no props, hitbox modifiée, balles qui traversent, no ragdoll, cheats, logiciels tiers…')}${co('info', 'Ban définitif, sans possibilité de retour.')}` },
+   { t: "Bugs et glitchs", s: S3, b: `${co('no', 'Exploiter une faille, sortir d\'une cellule grâce à une animation, spammer des touches, contourner volontairement le jeu.')}${co('ok', 'Signaler le bug en ticket : rien ne t\'est reproché.')}` },
+   { t: "Plusieurs comptes", s: S3, b: `${co('no', 'Jouer avec un double compte sans accord du staff. Tous les comptes concernés peuvent être sanctionnés.')}` },
+   { t: "Échange et vente de compte", s: S3, b: `${co('no', 'Échanger ou vendre un compte Rockstar. Un compte échangé puis banni ne sera jamais débanni.')}` },
+   { t: "Commerce réel", s: S3, b: `${co('no', 'Vendre ou échanger des armes, véhicules, entreprises ou argent du jeu contre de l\'argent réel.')}${co('info', 'Le serveur ne fera rien pour toi en cas d\'arnaque.')}` },
+   { h: "Respect" },
+   { t: "Discrimination", s: S3, b: `${co('no', 'Racisme, sexisme, homophobie, transphobie, pédophilie, zoophilie et tout propos haineux. Ban définitif.')}` },
+   { t: "Insultes et harcèlement", s: S3, b: `${co('no', 'Insulter, menacer ou harceler un joueur ou le staff en HRP.')}` },
+   { t: "Comportement toxique", s: S2, b: `<p>Provocation, toxicité ou attitude qui gâche l'ambiance peuvent être sanctionnées, même sans règle précise.</p>` },
+   { t: "Se faire passer pour le staff", s: S3, b: `${co('no', 'Te présenter comme membre du staff ou de l\'administration, ou essayer de le faire croire.')}` },
+   { h: "Le staff et toi" },
+   { t: "Mentir au staff", s: S2, b: `${co('no', 'Fausse déclaration, information cachée exprès, preuve trafiquée.')}` },
+   { t: "Coopérer", s: S3, b: `${co('no', 'Te déconnecter, rester AFK ou refuser une demande du staff pendant une scène ou une intervention.')}` },
+   { t: "Preuves", s: null, b: `<p>Une plainte s'appuie sur une preuve : clip, enregistrement ou capture nette. Sans preuve, aucune sanction n'est garantie.</p>` },
+   { t: "Abus de reports", s: S2, b: `${co('no', 'Spammer les reports ou tickets, porter plainte sans fondement, faire pression sur le staff.')}` },
+   { t: "Le dernier mot", s: null, b: `<p>Le staff peut agir sur une situation que le règlement ne cite pas, si elle nuit au jeu ou à l'équilibre du serveur. Sa décision fait foi.</p>` },
+   { h: "Divers" },
+   { t: "Soutien et avantages", s: null, b: `${co('info', 'Soutenir le serveur ne donne aucun passe-droit, aucun avantage en jeu et aucune immunité face aux sanctions.')}` },
+   { t: "Connaître le règlement", s: null, b: `<p>En te connectant, tu acceptes ce règlement. Il peut changer à tout moment, et ne pas le connaître n'est jamais une excuse.</p>` },
+  ]},
+  { id: 'tickets', ic: 'ticket', t: "Tickets", lead: "Le ticket est le seul chemin pour signaler un problème, demander de l'aide ou contester une décision.", arts: [
+   { t: "À quoi sert un ticket", s: null, b: `<p>Signaler un problème sérieux, demander l'aide du staff, contester une sanction ou signaler une infraction. Ton ticket est clair, rangé et poli.</p>` },
+   { t: "Tickets inutiles", s: S1, b: `${co('no', 'Te plaindre sans raison, insulter, provoquer, mettre la pression au staff, rouvrir un sujet déjà réglé ou signaler un détail sans importance.')}` },
+   { t: "Preuves obligatoires", s: null, b: `<p>Pour signaler un joueur ou une infraction, joins un clip, un enregistrement ou une capture nette.</p>${co('info', 'Sans preuve, le ticket peut être refusé ou classé sans suite.')}` },
+   { t: "Délais", s: null, b: `<p>Le staff traite les tickets selon leur gravité et ses disponibilités. Aucun délai n'est promis, et relancer sans cesse ralentit tout le monde.</p>` },
+   { t: "Ton du ticket", s: S1, b: `${co('no', 'Insultes, menaces, provocation, ton agressif ou méprisant. Le staff peut fermer le ticket.')}` },
+   { t: "Pas pendant une scène", s: S1, b: `${co('no', 'Ouvrir un ticket en pleine scène pour l\'interrompre ou l\'influencer.')}${co('ok', 'L\'ouvrir une fois la scène terminée, sauf urgence grave.')}` },
+   { t: "Décision définitive", s: null, b: `<p>Une décision rendue en ticket est définitive. Tu ne rouvres un sujet que si tu as un élément nouveau.</p>` },
+   { t: "Un enregistrement complet", s: null, b: `<p>Un enregistrement compte seulement s'il montre toute la scène, avec le son des deux côtés. Un extrait coupé au bon moment ou sans le son n'est pas recevable.</p>` },
+   { t: "Répondre à ton ticket", s: null, b: `<p>Reste disponible : sans réponse de ta part dans les heures qui suivent, le ticket est fermé. Et tu ne choisis pas le membre du staff qui le traite.</p>` },
+   { t: "Hors du serveur", s: null, b: `${co('info', 'Une insulte reçue en message privé ou sur une autre plateforme n\'est pas traitée : bloque la personne.')}` },
+   { t: "Confidentialité", s: S2, b: `${co('no', 'Partager des captures, diffuser la conversation ou déformer les propos du staff.')}` },
+   { t: "Fermeture", s: null, b: `<p>Le staff peut fermer un ticket sans suite, classer un ticket abusif et sanctionner un comportement déplacé. Ouvrir un ticket, c'est accepter ces règles.</p>` },
+  ]},
+  { id: 'streamers', ic: 'video', t: "Streamers et créateurs", lead: "Tu peux streamer et faire des vidéos sur Simplicity, en respectant quelques règles.", arts: [
+   { t: "Le règlement s'applique en live", s: S2, b: `<p>Tout le règlement s'applique pendant un stream ou un tournage, comme d'habitude.</p>` },
+   { t: "Ton chat n'est pas ton personnage", s: S2, b: `${co('no', 'Agir en jeu sur une information donnée par ton chat ou tes spectateurs : c\'est du métagaming.')}` },
+   { t: "Regarder les autres", s: S3, b: `${co('no', 'Suivre le stream d\'un autre joueur pour le localiser ou anticiper ses actions (streamhack).')}` },
+   { t: "Image du serveur", s: S2, b: `${co('no', 'Une vidéo ou un live qui cherche à nuire au serveur, à ses joueurs ou au staff.')}` },
+   { t: "Ce qui reste privé", s: S2, b: `${co('no', 'Montrer en live un ticket, une discussion avec le staff ou un salon privé du Discord.')}` },
+   { t: "Clips et preuves", s: null, b: `${co('ok', 'Utiliser tes clips comme preuves dans un ticket : c\'est même conseillé.')}` },
+  ]},
+  { id: 'discord', ic: 'chat', t: "Discord", lead: "Le Discord est la maison de la communauté. On y garde la même tenue qu'en jeu.", arts: [
+   { t: "Respect", s: S3, b: `${co('no', 'Insultes, provocations, harcèlement et propos haineux, en public comme en message privé.')}` },
+   { t: "Chaque salon a son sujet", s: S1, b: `<p>Parle de chaque chose dans le bon salon. Les questions au staff passent par les tickets.</p>` },
+   { t: "Spam et mentions", s: S1, b: `${co('no', 'Spammer, abuser des majuscules ou mentionner le staff sans raison.')}` },
+   { t: "Publicité", s: S2, b: `${co('no', 'Faire la promotion d\'un autre serveur, sur le Discord ou en message privé aux membres.')}` },
+   { t: "Contenu choquant", s: S3, b: `${co('no', 'Partager des images ou liens choquants, pornographiques ou dangereux.')}` },
+   { t: "Le HRP reste au Discord", s: S2, b: `${co('no', 'Te servir en jeu de ce que tu as lu sur le Discord : c\'est du métagaming.')}` },
+  ]},
+  { id: 'sanctions', ic: 'scale', t: "Sanctions", lead: "Les sanctions montent avec la gravité et la récidive. Le staff garde le dernier mot selon le contexte.", blocks: [
+   tbl(['Sanction', 'Quand'], [['Avertissement', 'Faute légère, première fois : HRP en scène, conduite irréaliste, AFK mal placé.'], ['Jail', 'Faute moyenne ou avertissements répétés : NoFear, métagaming, powergaming.'], ['Kick', 'Comportement qui gêne tout le monde sur le moment.'], ['Ban temporaire', 'Faute lourde : freekill, revenge kill, déconnexion pour fuir, insultes.'], ['Ban définitif', 'Triche, use bug, commerce réel, discrimination, multi-compte pour contourner un ban.'], ['Mort RP', 'Abus graves en jeu (NoFear qui finit en carnage, ripou démasqué, otage abandonné…), décidée par le staff.']]),
+   `${co('info', 'Chaque règle affiche sa sanction habituelle : <span class="sn" style="margin:0 2px">Avertissement</span> <span class="sn s2" style="margin:0 2px">Jail ou kick</span> <span class="sn s3" style="margin:0 2px">Ban</span>. Une récidive ou une faute volontaire passe au niveau au-dessus.')}` ] },
+ ]},
+ { g: 'Services publics', ic: 'siren', pages: [
+  { id: 'services-publics', ic: 'siren', t: "Services publics", lead: "Police, secours et gouvernement tiennent la ville. On les respecte en toute circonstance.", arts: [
+   { h: "Général" },
+   { t: "Respect des services", s: S1, b: `<p>Toute scène avec la LSPD, le BCSO, les secours ou le gouvernement reste crédible et cohérente.</p>` },
+   { t: "Pas de déconnexion", s: S3, b: `${co('no', 'Te déconnecter pendant une scène avec un service public.')}` },
+   { t: "Contourner ces règles", s: S2, b: `<p>Chercher à contourner ces règles, même de façon détournée, est sanctionné.</p>` },
+   { t: "Discord des services", s: null, b: `<p>Les serveurs Discord de la police, des secours et du gouvernement appartiennent au fondateur de Simplicity, pour que tout reste coordonné.</p>` },
+   { t: "Appels en boucle", s: S3, b: `${co('no', 'Spammer les appels à la police ou aux secours.')}${co('info', 'Le staff retrouve qui appelle à partir du numéro.')}` },
+   { h: "Les secours (EMS)" },
+   { t: "Les secours sont intouchables", s: S3, b: `${co('no', 'Tirer sur un secouriste en service ou l\'enlever.')}${co('cond', 'Lors de certaines scènes (go-fast…), tu peux arrêter un secouriste un instant pour lui ordonner de quitter la zone, sans aucune violence.')}` },
+   { t: "Après la scène", s: S2, b: `${co('no', 'Bloquer les secours, retarder les soins ou empêcher une réanimation sans vraie raison RP.')}` },
+   { t: "Arrêt de travail (ATA)", s: S2, b: `<p>Un arrêt de travail donné par un secouriste ne se négocie pas.</p>${co('no', 'Menacer ou braquer un secouriste pour qu\'il retire un arrêt de travail.')}` },
+   { t: "À l'hôpital", s: S1, b: `<p>L'hôpital est très fréquenté : tu y restes discret et cohérent (Mass RP).</p>` },
+   { t: "Déplacer un corps", s: S2, b: `${co('no', 'Déplacer un blessé pour empêcher les secours d\'intervenir une fois appelés.')}` },
+   { t: "Appels abusifs", s: S1, b: `${co('no', 'Spammer les secours ou passer de faux appels.')}` },
+   { h: "La police" },
+   { t: "Fear Police", s: S2, b: `<p>La police est une autorité puissante, et ton personnage la craint.</p>` },
+   { t: "Ce qui est interdit face à la police", s: S2, b: `${co('no', 'Provoquer la police (copbait), gêner une poursuite en cours, détruire exprès un véhicule de police, revenir sur une poursuite après t\'en être sorti.')}` },
+   { t: "Réagir de façon crédible", s: null, b: `<p>Quand la police arrive sur une scène illégale, ta réaction reste crédible. Fuir n'est pas toujours le meilleur choix RP.</p>` },
+   { t: "Fuites irréalistes", s: S2, b: `${co('no', 'Te jeter à l\'eau juste pour échapper à la police, ou toute mécanique irréaliste pour éviter une arrestation.')}` },
+   { h: "Les entreprises" },
+   { t: "Entreprises protégées", s: S2, b: `${co('no', 'Braquer un commerce tenu par un employé joueur, prendre un employé en service en otage, ou lancer une scène illégale dans une entreprise légale.')}` },
+  ]},
+  { id: 'lspd', ic: 'shield', t: "LSPD et BCSO", lead: "Ce que les forces de l'ordre peuvent faire, ce qui leur est interdit, et quand elles peuvent fouiller.", arts: [
+   { h: "Ce qui est permis" },
+   { t: "Viser les pneus", s: null, b: `${co('cond', 'Seulement si les suspects ont tiré les premiers depuis leur véhicule.')}` },
+   { t: "Manœuvre PIT", s: null, b: `${co('cond', 'Après 15 minutes de poursuite, à faible vitesse, et seulement si c\'est sans danger.')}` },
+   { t: "Zones sensibles", s: null, b: `<p>Patrouiller près des quartiers de gangs, des villas et des zones sensibles est permis. Intervenir dedans demande une raison RP.</p>` },
+   { t: "Enquêter", s: null, b: `<p>Après une fusillade sur un point de drogue, la police est encouragée à recueillir des infos, identifier les auteurs et monter un dossier pour une descente.</p>` },
+   { t: "Descentes", s: null, b: `${co('cond', 'Jusqu\'à 2 descentes par service et par semaine sur des points de drogue, chacune validée par le pôle légal du staff.')}` },
+   { t: "Menotter une personne à terre", s: null, b: `<p>Permis si c'est nécessaire pour sa sécurité, celle des agents ou celle des citoyens.</p>` },
+   { t: "Tirer", s: null, b: `${co('cond', 'Seulement face à une menace immédiate, quand une vie est en danger, en légitime défense ou en riposte. Toujours proportionné.')}` },
+   { h: "Ce qui est interdit" },
+   { t: "Retour au poste en pleine scène", s: S2, b: `${co('no', 'Rentrer au poste de police au milieu d\'une scène, quelle que soit la raison.')}` },
+   { t: "Changer de camp", s: S3, b: `${co('no', 'Passer de l\'illégal à la police (ou l\'inverse) sans wipe.')}` },
+   { t: "Tirer le premier", s: S2, b: `${co('no', 'Ouvrir le feu en premier. Le dialogue et l\'apaisement passent toujours avant.')}` },
+   { t: "Armes", s: S3, b: `${co('no', 'Utiliser une arme illégale (permanentes comprises) ou vendre une arme de la police.')}` },
+   { t: "Hors service", s: S2, b: `${co('no', 'Utiliser une arme ou un véhicule de service hors service, contrôler quelqu\'un sans être en service ni identifiable, rouler en civil avec des gyrophares (même cachés).')}${co('info', 'Le chef de chaque service peut accorder des exceptions.')}` },
+   { t: "Fouille et loot", s: S2, b: `${co('no', 'Fouiller sans raison RP, dépouiller une personne à terre, ou garder pour soi une arme saisie (elle suit la procédure du service).')}` },
+   { t: "Garde à vue", s: S2, b: `${co('no', 'Garder quelqu\'un en cellule plus d\'une heure, quels que soient les faits.')}` },
+   { t: "Argent sale", s: S1, b: `<p>On ne distingue pas l'argent propre de l'argent sale sans raison RP. Le soupçon devient possible au-delà de 10 000 $ sur soi, et se vérifie par une procédure RP (véhicule, coffre…).</p>` },
+   { t: "Policier corrompu", s: S3, b: `${co('no', 'Jouer un ripou sans dossier RP validé par le pôle légal du staff.')}` },
+   { t: "Hélicoptère", s: S1, b: `${co('cond', '10 minutes de vol au plus, puis 5 minutes de ravitaillement à un commissariat ou un héliport.')}` },
+   { t: "Véhicules d'intervention rapide", s: S1, b: `${co('cond', '2 véhicules d\'intervention rapide au plus sur la carte : un pour la LSPD, un pour le BCSO.')}` },
+   { t: "Personnage PNJ", s: S3, b: `${co('no', 'Utiliser un ped (apparence de PNJ) de la police pour faire de l\'illégal, ou l\'inverse.')}` },
+   { t: "Unités d'intervention", s: S1, b: `${co('no', 'Les envoyer pour une supérette ou une petite intervention.')}${co('ok', 'Les réserver aux grosses prises d\'otages, braquages de banque…')}` },
+   { t: "Attaques de zone et events", s: S2, b: `${co('no', 'Intervenir sur une attaque de zone (sauf si les agents sont visés) ou sur un event organisé par le staff. L\'enquête après coup reste possible.')}` },
+   { h: "Règles du service" },
+   { t: "Professionnalisme", s: S2, b: `${co('no', 'Abuser de ses fonctions, insulter ou provoquer des citoyens, perdre son sang-froid sans raison RP.')}` },
+   { t: "Ripou démasqué", s: null, b: `<p>Un agent reconnu corrompu s'expose à des conséquences RP lourdes, jusqu'à la mort RP.</p>` },
+   { t: "Masque", s: S1, b: `<p>Le masque est réservé aux unités d'intervention.</p>` },
+   { t: "Niveau d'alerte", s: null, b: `<p>La police peut demander un changement de <a href="#defcon">niveau d'alerte</a> par ticket. Rien ne change sans accord du staff.</p>` },
+   { t: "Équilibre des forces", s: null, b: `${co('info', 'Pour juger une scène, 1 agent compte comme 2 civils.')}` },
+   { t: "Sommations", s: S2, b: `<p>Avant tout usage de la force : 3 sommations orales, à 3 à 5 secondes d'écart, pour faire lâcher les armes et ouvrir la négociation. Sans réponse, la force devient permise, avec mesure.</p>` },
+   { h: "Quand fouiller" },
+   { t: "Motifs de fouille", s: null, b: `${ul('le suspect est interpellé ou installé dans un véhicule de police ;', 'il cache son visage (masque, cagoule, casque…) ;', 'il porte un gilet pare-balles, une arme ou un holster visible ;', 'un témoin le décrit précisément, lui ou son véhicule, comme armé ou dangereux ;', 'il évite un contrôle ou force un barrage ;', 'son comportement met en danger les agents, les citoyens ou l\'ordre public.')}${co('info', 'Un niveau d\'alerte élevé peut élargir ces motifs. Une fouille reste toujours justifiée et proportionnée.')}` },
+  ]},
+  { id: 'defcon', ic: 'siren', t: "Niveaux d'alerte", lead: "Cinq niveaux d'alerte (DEFCON) règlent ce que la police peut faire. Ils changent seulement avec l'accord du staff.", arts: [
+   { t: "DEFCON 5 : paix", s: null, b: `<p>Le niveau par défaut. Patrouilles normales, équipement de base, véhicules classiques uniquement. La prévention et le dialogue passent avant tout.</p>` },
+   { t: "DEFCON 4 : sécurité normale", s: null, b: `${ul('patrouilles normales, jamais seul en voiture ;', 'hélicoptère seulement en cas de besoin ;', 'PIT après 5 minutes de poursuite, avec un pare-buffle et en sécurité ;', 'tir dans un pneu après 7 minutes (un seul suffit) ;', 'usage de la force dans le cadre normal.')}` },
+   { t: "DEFCON 3 : vigilance", s: null, b: `${ul('patrouilles renforcées et visibles, à plusieurs ;', 'gilet pare-balles possible sur les scènes à risque ;', 'fouilles possibles sur soupçon, jamais systématiques ;', 'PIT après 5 minutes, pneus après 7 minutes ;', 'tir létal après 3 sommations et danger réel, ou tout de suite face à une menace grave.')}` },
+   { t: "DEFCON 2 : alerte renforcée", s: null, b: `${ul('police à la disposition du gouvernement, sous le commandement de la LSPD ;', 'barrages et contrôles (papiers, permis, port d\'arme, véhicules) ;', 'équipement de combat, un seul tireur d\'élite par scène ;', 'véhicules aériens et blindés si justifiés ;', 'pas de mandat requis pour une grosse opération ;', 'circulation limitée ou fermée sur certaines zones.')}` },
+   { t: "DEFCON 1 : urgence", s: null, b: `${ul('sur une zone précise, 48 heures au plus, validé par le staff ;', 'la police devient l\'« Armée » et protège d\'abord le gouvernement ;', 'barrages militaires aux limites de la zone, véhicules militaires et radio d\'urgence ;', 'toute menace dans la zone peut être neutralisée, sans arrestation classique ;', 'les droits des citoyens sont suspendus dans la zone, le temps de l\'alerte.')}${co('info', 'Tout abus pendant une alerte est sanctionné. À la fin, chacun retrouve son rôle et ses droits.')}` },
+  ]},
+  { id: 'ems', ic: 'heart', t: "Règlement EMS", lead: "Les règles des secouristes, en service et hors service.", arts: [
+   { h: "Ce qui est permis" },
+   { t: "Quartiers sensibles", s: null, b: `${co('cond', 'Soigner dans un quartier sensible, seulement si on t\'a autorisé à y entrer et que c\'est assez sûr.')}` },
+   { t: "Arrêt de travail", s: null, b: `<p>Tu peux donner un arrêt de travail (ATA) de 10 minutes au plus si l'état du patient le demande. C'est ta décision médicale, elle ne se négocie pas.</p>` },
+   { h: "Ce qui est interdit" },
+   { t: "Direction et illégal", s: S3, b: `${co('no', 'Participer à l\'illégal quand on fait partie de la direction (directeur, adjoint, ressources humaines).')}` },
+   { t: "Soigner pour l'illégal", s: S3, b: `${co('no', 'Utiliser ton statut pour soigner, réanimer ou aider une activité illégale.')}` },
+   { t: "Matériel", s: S2, b: `${co('no', 'Donner, vendre ou échanger le matériel des secours : kits de soins, bandages, fauteuils, brancards.')}` },
+   { t: "Fusillade en cours", s: S2, b: `${co('no', 'Intervenir avant la fin complète de la scène.')}` },
+   { t: "Raccourcir les soins", s: S3, b: `${co('no', 'Utiliser un bug pour accélérer un soin ou une réanimation.')}` },
+   { h: "Le service" },
+   { t: "Tenue et véhicule", s: S1, b: `<p>Sans la tenue de service, tu n'es pas en service. En service, tu roules dans un véhicule des secours bien identifiable.</p>` },
+  ]},
+  { id: 'gouvernement', ic: 'gov', t: "Gouvernement", lead: "Le gouvernement fixe les règles de la ville. Ses membres ont des devoirs à la hauteur.", arts: [
+   { t: "Protection", s: S3, b: `${co('no', 'Braquer, attaquer ou enlever un membre du gouvernement sans accord préalable du staff.')}` },
+   { t: "Neutralité", s: S3, b: `${co('no', 'Participer à l\'illégal quand on est membre du gouvernement, sauf dossier RP validé par le staff.')}` },
+   { t: "Décisions officielles", s: S2, b: `<p>Lois, impôts et annonces officielles se décident en RP, et s'appliquent à tous une fois annoncés.</p>` },
+   { t: "Abus de pouvoir", s: S2, b: `${co('no', 'Se servir de sa fonction pour s\'enrichir, favoriser ses proches ou nuire à un joueur.')}` },
+  ]},
+ ]},
+ { g: 'Entreprises', ic: 'brief', pages: [
+  { id: 'entreprises', ic: 'brief', t: "Règles des entreprises", lead: "Les entreprises sont tenues par des joueurs. Leur santé, c'est celle de toute la ville.", arts: [
+   { t: "La caisse", s: S2, b: `<p>Les salaires sont payés par la caisse de l'entreprise. Chaque sortie d'argent sert l'activité de l'entreprise.</p>${co('no', 'Te servir dans la caisse pour toi, ou la vider avant de partir.')}` },
+   { t: "Un seul patron, une seule entreprise", s: S2, b: `${co('no', 'Diriger plusieurs entreprises en même temps, même par un prête-nom.')}` },
+   { t: "Céder son entreprise", s: S2, b: `${co('no', 'Vendre, donner ou céder ton entreprise à un autre joueur.')}${co('ok', 'Ouvrir un ticket si tu veux arrêter : elle repart en dossier.')}` },
+   { t: "Inactivité", s: null, b: `${co('info', 'Une entreprise sans activité du patron pendant 7 jours peut être reprise par le staff, sauf absence prévenue.')}` },
+   { t: "Recrutement", s: null, b: `<p>Les candidatures se déposent à l'accueil de l'entreprise. Le patron et ses responsables choisissent librement, sans discrimination HRP.</p>` },
+   { t: "Licenciement", s: S1, b: `<p>Un licenciement repose sur une raison RP. Un renvoi abusif est sanctionné.</p>` },
+   { t: "Impôts", s: S2, b: `<p>Les impôts fixés par le gouvernement sont obligatoires pour toute entreprise.</p>` },
+   { t: "Factures et service", s: S1, b: `${co('ok', 'Facturer avec le menu F6, aux tarifs de ton entreprise, et prendre ton service quand tu travailles.')}${co('no', 'Une facture abusive, ou envoyée à quelqu\'un hors de la scène.')}` },
+   { t: "Blanchiment", s: S2, b: `<p>Une entreprise légale peut servir à blanchir de l'argent : c'est du RP illégal, avec ses risques face à la police. Voir <a href="#illegal">Règles de l'illégal</a>.</p>` },
+   { t: "Entreprises de récolte", s: null, b: `<p>Une entreprise de récolte s'obtient par un dossier validé. 30 employés au plus.</p>` },
+  ]},
+  { id: 'garages', ic: 'wrench', t: "Garages et mécaniciens", lead: "Les mécaniciens réparent et embellissent les véhicules. Rien de plus.", arts: [
+   { t: "Modifications interdites", s: S3, b: `${co('no', 'Installer des armes ou un blindage sur un véhicule.')}${co('ok', 'Réparer, nettoyer, et tout ce qui est mécanique ou esthétique.')}` },
+   { t: "Pouvoirs hors service", s: S3, b: `${co('no', 'Te servir de tes outils de mécanicien hors service, par exemple pour ouvrir un véhicule et le voler.')}` },
+   { t: "Use bug", s: S3, b: `${co('no', 'Raccourcir une réparation ou contourner le jeu avec un bug.')}` },
+   { t: "Effectif", s: null, b: `${co('info', '30 employés au plus dans un garage.')}` },
+  ]},
+  { id: 'restaurants', ic: 'food', t: "Restaurants et livraisons", lead: "Les restaurants servent les joueurs, et livrent des clients de la ville quand c'est calme.", arts: [
+   { t: "Les commandes des joueurs", s: null, b: `<p>Les joueurs commandent à la borne. Leurs commandes passent toujours avant les livraisons.</p>` },
+   { t: "Livraisons en ville", s: null, b: `<p>Quand il n'y a pas de commande de joueur, coche « Livraisons » dans ton menu F6 : des habitants de la ville passent commande et tu vas les livrer. Plus tu es rapide, plus le pourboire est gros.</p>` },
+   { t: "Jouer le jeu", s: S2, b: `${co('no', 'Accepter des livraisons sans les faire, ou cocher les livraisons en étant absent.')}` },
+   { t: "Les prix", s: S1, b: `<p>Tu vends aux tarifs fixés par le restaurant, sans majoration abusive.</p>` },
+  ]},
+ ]},
+ { g: 'RP illégal', ic: 'mask', pages: [
+  { id: 'illegal', ic: 'mask', t: "Règles de l'illégal", lead: "L'illégal fait vivre la ville, à condition de raconter quelque chose et de laisser sa chance à l'autre camp.",
+   intro: `${co('info', 'Le chef d\'un groupe décide de la vie ou de la mort de ses membres, s\'ils ont le rôle du groupe en jeu (les rôles Discord ne comptent pas). Une scène doit avoir eu lieu pour les dépouiller.')}${co('info', 'Un avertissement de groupe tombe à la fin de son délai. Au troisième, le groupe est wipe.')}${co('info', 'Chargée ou non, une arme pèse autant : c\'est un moyen de pression. Le dialogue passe avant la fusillade.')}`, arts: [
+   { h: "Ce qui est permis" },
+   { t: "Torture", s: null, b: `${co('cond', 'Une torture crédible et mesurée.')}${co('no', 'Mutiler, couper des membres, ou infliger des blessures irréversibles qui ne se jouent pas.')}` },
+   { t: "Une entreprise par groupe", s: null, b: `<p>Un groupe illégal peut posséder une entreprise, une seule.</p>` },
+   { t: "Braquer quelqu'un", s: S2, b: `${co('cond', 'Seulement si vous êtes au moins aussi nombreux que lui.')}` },
+   { t: "Butin", s: S2, b: `${co('cond', 'La moitié au plus de la marchandise, ou de l\'argent liquide ou sale.')}${co('cond', 'Prendre une arme, seulement si la personne s\'en est servie contre toi.')}` },
+   { t: "Blanchir de l'argent", s: null, b: `${co('cond', 'Faire passer de l\'argent sale par une entreprise légale (restaurant, magasin, nettoyage…), en restant discret pour ne pas attirer la police.')}` },
+   { t: "Vol de véhicules", s: null, b: `${co('ok', 'Voler un véhicule civil.')}` },
+   { t: "Hors route", s: S1, b: `<p>Seuls les vrais tout-terrains vont sur les chemins de terre et en montagne. Des pneus tout-terrain ne transforment pas une voiture en 4x4.</p>` },
+   { t: "Vendre des armes", s: null, b: `${co('ok', 'Revendre des armes obtenues illégalement, dans un circuit crédible.')}` },
+   { t: "Alliances", s: S2, b: `${co('ok', 'S\'allier pour le business.')}${co('no', 'Une alliance militaire durable.')}` },
+   { t: "Reconnaître une personne masquée", s: S2, b: `${co('ok', 'Remarquer ses tatouages visibles, ses signes de gang, son sexe, son accent.')}${co('no', 'L\'identifier formellement, ou affirmer qui c\'est à partir de sa seule tenue ou de son véhicule.')}` },
+   { t: "MC", s: null, b: `<p>Les MC peuvent entrer en conflit avec les gangs et les organisations, avec une vraie raison RP.</p>` },
+   { h: "Ce qui est interdit" },
+   { t: "Tirer en ville", s: S3, b: `${co('no', 'Ouvrir le feu en pleine ville.')}` },
+   { t: "Braquer en ville", s: S2, b: `${co('no', 'Braquer en pleine ville, sauf Fleeca, banque centrale ou enlèvement avec un vrai motif.')}${co('info', 'Pour braquer une personne, tu as 30 secondes pour lancer l\'action (ruelle sombre exceptée).')}` },
+   { t: "Toujours les mêmes", s: S2, b: `${co('no', 'Braquer la même personne ou le même groupe plusieurs fois dans la soirée.')}` },
+   { t: "Supérettes", s: S1, b: `${co('no', 'Braquer une supérette pour faire diversion.')}${co('cond', 'Un seul braqueur par supérette, qui reste au moins 5 minutes sur place.')}` },
+   { t: "Heure limite", s: S2, b: `${co('no', 'Lancer un braquage de bijouterie ou de banque après 2 h du matin. Tout braquage commencé avant doit être fini à 2 h.')}` },
+   { t: "Rendez-vous", s: S3, b: `${co('no', 'Braquer ou tirer pendant un rendez-vous.')}${co('cond', 'Un rendez-vous se fixe en terrain neutre : jamais dans un quartier ni dans une zone de Mass RP.')}` },
+   { t: "Enlever quelqu'un", s: S2, b: `${co('no', 'Braquer, enlever ou prendre un otage sans raison RP. On peut te la demander après la scène.')}` },
+   { t: "Dépouiller", s: S2, b: `${co('no', 'Dépouiller une personne dans le coma, son véhicule, un corps sur une scène, quelqu\'un en train de travailler, ou fouiller un véhicule de police.')}` },
+   { t: "Véhicules", s: S2, b: `${co('no', 'Récolter à moto, plonger dans l\'eau en poursuite, voler un véhicule pour le cacher, ou utiliser un import, une supercar ou une moto pour un braquage ou sur un point de drogue.')}` },
+   { t: "Argent forcé", s: S2, b: `${co('no', 'Forcer quelqu\'un à faire un virement ou à retirer de l\'argent au distributeur.')}` },
+   { t: "Quitter un groupe", s: S2, b: `${co('no', 'Quitter un groupe illégal sans wipe.')}${co('info', 'Le wipe se demande par le chef du groupe, en ticket illégal. Une scène de fin pour le personnage est fortement conseillée.')}` },
+   { t: "Bait et trash", s: S3, b: `${co('no', 'Provoquer pour lancer une scène (bait), d\'un côté comme de l\'autre, ou humilier gratuitement (trash).')}` },
+   { t: "Fuir dans son QG", s: S2, b: `${co('no', 'Retourner dans ton quartier ou ton QG pour éviter une scène en cours.')}` },
+   { t: "Police et secours", s: S3, b: `${co('no', 'Voler un véhicule, des armes ou du matériel de service, ou refuser l\'entrée d\'un quartier ou d\'une maison aux secours.')}${co('info', 'Braquer la police sans vraie raison peut mener à la mort RP.')}` },
+   { t: "Business", s: S1, b: `${co('no', 'Refuser de vendre à un groupe pour une raison personnelle.')}` },
+   { t: "Points illégaux", s: S2, b: `${co('no', 'Vendre ou donner des points illégaux à la police, sauf négociation RP pour réduire une peine.')}` },
+   { h: "Conséquences" },
+   { t: "NoFear grave", s: S3, b: `<p>Un NoFear qui finit en fusillade abusive ou en scène lamentable peut coûter une mort RP, en plus d'un ban.</p>` },
+   { t: "Blessé par balles", s: S1, b: `<p>Tomber dans le coma sous les balles fait de toi un blessé par balles : tu te reposes avant de reprendre une fusillade ailleurs. Des dégâts sans coma ne comptent pas.</p>` },
+   { t: "Hiérarchie du groupe", s: null, b: `<p>Tu respectes la hiérarchie et le règlement interne de ton groupe. Une faute grave peut mener à une mort RP sans dossier.</p>` },
+   { t: "Arme utilisée HRP", s: S2, b: `<p>Une arme utilisée pour du HRP (gestes, provocations) est retirée.</p>` },
+   { t: "Drogue sur les territoires", s: null, b: `<p>Les gangs vendent la drogue sur les territoires. Pour l'instant, les organisations et les MC le peuvent aussi.</p>` },
+  ]},
+  { id: 'fusillades', ic: 'target', t: "Fusillades", lead: "Une fusillade est la fin d'une scène, jamais son début.", arts: [
+   { t: "Interaction d'abord", s: S3, b: `${co('no', 'Lancer une fusillade sans échange avant entre les groupes.')}${co('ok', 'Un vrai dialogue, ou une prise d\'otage suivie d\'une négociation.')}` },
+   { t: "Après une prise d'otage", s: S2, b: `<p>La négociation passe d'abord. Si l'autre groupe enchaîne les NoFear ou reste agressif, le feu devient possible. Enregistre la scène.</p>` },
+   { t: "Secours et gouvernement", s: S3, b: `${co('no', 'Tirer sur un secouriste ou un agent du gouvernement sans raison RP.')}` },
+   { t: "Pas de retour", s: S3, b: `${co('no', 'Revenir sur la fusillade après une réanimation, ou sur la zone une fois la scène finie.')}` },
+   { t: "Arriver en renfort", s: S2, b: `${co('no', 'Rejoindre une fusillade par vagues : un véhicule arrivé après le début ne tire pas.')}` },
+   { t: "Les véhicules", s: S2, b: `<p>Une fois les tirs lancés, tout le monde descend des véhicules. Ils servent seulement à fuir à la fin, sans revenir armé (retake).</p>${co('info', 'Un véhicule percuté oblige ses occupants à descendre.')}` },
+   { t: "Viser les pneus", s: S1, b: `${co('cond', 'Après 10 minutes de poursuite au moins.')}` },
+   { t: "Délai entre deux fusillades", s: S2, b: `${co('info', '2 heures avant d\'affronter à nouveau le même groupe.')}` },
+   { t: "Gilet pare-balles", s: S2, b: `${co('no', 'Remettre un gilet pendant la fusillade.')}` },
+   { t: "Pendant et juste après", s: S2, b: `${co('no', 'Voler, faire exploser ou fouiller un véhicule, ou dépouiller une personne qui vient d\'être réanimée.')}` },
+   { t: "Trop de morts", s: null, b: `<p>Trop de morts en fusillade peuvent mener à la mort RP de ton personnage, selon le staff.</p>` },
+  ]},
+  { id: 'otages', ic: 'hostage', t: "Otages et rançons", lead: "Prendre un otage, négocier, demander une rançon : les règles d'une scène lourde.", arts: [
+   { h: "Prise d'otage" },
+   { t: "Où et à combien", s: S2, b: `${co('cond', 'Dans une ruelle isolée, à l\'abri des regards, et à 2 personnes au moins.')}${co('no', 'Prendre un otage en zone de Mass RP, ou seul.')}` },
+   { t: "Qui peut être otage", s: S2, b: `${co('no', 'Prendre en otage un membre de ton propre groupe, ou faire passer un vendeur PNJ pour un otage.')}` },
+   { t: "Pas pendant une fusillade", s: S2, b: `${co('no', 'Prendre un otage une fois les tirs commencés.')}` },
+   { t: "La radio de l'otage", s: null, b: `<p>Tu peux demander sa fréquence radio à l'otage, et il ne peut pas mentir.</p>` },
+   { t: "Otages sensibles", s: S3, b: `${co('no', 'Prendre en otage un secouriste ou un agent du gouvernement sans accord d\'un administrateur.')}${co('cond', 'Un policier, seulement dans une scène crédible avec un vrai enjeu (protéger un chef, attaquer un convoi de fonds…), et jamais un agent seul en service. L\'abus a des conséquences RP lourdes : alerte DEFCON, perquisitions, amendes.')}` },
+   { h: "Rançons" },
+   { t: "Montants", s: S2, b: `${ul('membre de bas grade : 50 000 $ d\'argent sale au plus ;', 'gradé ou chef : 100 000 $ d\'argent sale au plus ;', 'otage pris pendant un braquage de bijouterie ou de banque : 25 000 $ au plus.')}` },
+   { t: "Otage vivant", s: S2, b: `${co('cond', 'Une rançon se négocie en RP, et seulement pour un otage vivant.')}` },
+   { t: "Otage abandonné", s: null, b: `${co('info', 'Si ton groupe tire alors qu\'un des siens est otage, l\'otage meurt (mort RP). Pareil si le chef refuse de venir le récupérer.')}` },
+  ]},
+  { id: 'groupes', ic: 'users', t: "Groupes illégaux", lead: "Petites frappes, gangs, MC et organisations : taille, armes et véhicules.",
+   intro: tbl(['Groupe', 'Membres', 'Armes lourdes', 'Territoires'], [['Petite frappe (PF)', '10 max', '1', '1'], ['Gang', '20 max', '2', '2'], ['MC', '20 max', '3', '2'], ['Organisation', '15 max', '4', '2']]) + co('info', 'Chaque groupe respecte son lore (tenues, couleurs…). Les règles des gangs s\'appliquent aussi aux petites frappes, sauf mention contraire. Les petites frappes ne vendent que de la weed et des champignons. 20 personnes au plus d\'un même groupe sur une scène.'), arts: [
+   { h: "Armes" },
+   { t: "Armes lourdes", s: S2, b: `<p>Automatiques, armes permanentes et gros revolvers comptent comme armes lourdes, dans la limite du tableau par scène et par groupe engagé.</p>${co('cond', 'Pour en sortir une, tu portes un sac visible, et elle peut t\'être confisquée en RP.')}${co('no', 'Un sac invisible : c\'est du use bug.')}` },
+   { t: "Armes légères", s: null, b: `${co('info', 'Pas de limite d\'armes légères pour les groupes.')}` },
+   { t: "Armes de la police", s: S2, b: `${co('no', 'Utiliser une arme de service de la police. Si tu en récupères une, préviens le staff pour l\'échanger.')}` },
+   { h: "Véhicules" },
+   { t: "Véhicules interdits", s: S2, b: `${co('no', 'Les blindés, et tout véhicule non tout-terrain en montagne. Les organisations n\'utilisent pas d\'import dans leurs convois.')}` },
+   { t: "Convois", s: S1, b: `${co('cond', '6 véhicules au total : 5 voitures et 1 moto au maximum.')}` },
+  ]},
+  { id: 'independants', ic: 'user', t: "Indépendants", lead: "Les indépendants jouent l'illégal sans groupe. Ils sont tout en bas de la hiérarchie.", arts: [
+   { t: "Composition", s: S2, b: `${co('cond', '6 personnes au plus, toutes sans rôle illégal. Un membre avec un rôle illégal ne compte pas comme indépendant.')}` },
+   { t: "Fear majeur", s: S2, b: `<p>Face à un gang, un MC, une organisation ou tout groupe au-dessus, l'indépendant joue une peur forte.</p>` },
+   { t: "Convois", s: S1, b: `${co('cond', '2 véhicules au plus.')}` },
+   { t: "Fusillades", s: S3, b: `${co('no', 'Lancer une fusillade contre qui que ce soit. L\'indépendant se défend seulement s\'il est attaqué.')}` },
+   { t: "Braqué sans arme sortie", s: S2, b: `${co('no', 'Contre-braquer : tu joues la peur jusqu\'au bout.')}${co('cond', 'Riposter, seulement si l\'autre groupe est moins nombreux, et avec mesure.')}` },
+   { t: "Abus", s: S3, b: `<p>Une fusillade sans raison ou une scène lamentable expose à une mort RP, et à une sanction en cas de gros abus.</p>` },
+  ]},
+ ]},
+ { g: 'Territoires et conflits', ic: 'map', pages: [
+  { id: 'territoires', ic: 'flag', t: "Territoires", lead: "Les territoires sont des zones d'influence, pas des zones fermées.", arts: [
+   { t: "Combien", s: S2, b: `${co('cond', '2 territoires au plus pour un gang, un MC ou une organisation, 1 pour une petite frappe.')}` },
+   { t: "Mass RP", s: S2, b: `${co('no', 'Bloquer, restreindre ou empêcher le RP dans une zone fréquentée sous prétexte de contrôler le territoire.')}${co('info', 'Un territoire ne donne pas une autorité absolue : la vie civile continue.')}` },
+  ]},
+  { id: 'guerre-territoires', ic: 'target', t: "Guerre de territoires", lead: "Une guerre de territoires (GDT) oppose deux groupes, selon un cadre fixé à l'avance.", arts: [
+   { t: "Conditions", s: S2, b: `${co('cond', 'Au moins 8 personnes dans chaque groupe. Le lieu, l\'heure et l\'accord du pôle illégal du staff sont fixés avant.')}` },
+   { t: "Déroulement", s: null, b: `<p>Trois manches, une seule par jour.</p>` },
+   { t: "Victoire", s: null, b: `${co('info', 'Le groupe gagnant est tranquille 3 jours sur ce territoire : le perdant ne peut pas l\'y attaquer.')}` },
+  ]},
+  { id: 'descentes', ic: 'siren', t: "Descentes", lead: "Une descente est une scène lourde, avec de vraies conséquences RP.", arts: [
+   { t: "Accord du staff", s: S3, b: `${co('no', 'Faire une descente sans dossier complet validé par le staff : elle ne compte pas.')}` },
+   { t: "Zones safe", s: S3, b: `${co('no', 'Une descente en zone safe, quelle que soit la raison.')}` },
+   { t: "Équilibre", s: S3, b: `${co('ok', 'Gang contre gang, ou organisation contre organisation.')}${co('no', 'Une descente déséquilibrée (organisation contre gang…). Elle peut valoir un wipe.')}` },
+   { t: "Motif", s: S2, b: `<p>Le motif RP est clair, cohérent et écrit dans le dossier. Les descentes opportunistes sont sévèrement sanctionnées.</p>` },
+  ]},
+ ]},
+ { g: 'Activités illégales', ic: 'vault', pages: [
+  { id: 'braquages', ic: 'vault', t: "Braquages", lead: "Le nombre de policiers en service, les délais et le nombre minimum de braqueurs et d'otages pour chaque braquage.",
+   blocks: [
+   tbl(['Braquage', 'Policiers en service', 'Délai', 'Braqueurs min.', 'Otages min.'], [
+    ['Supérette', '2', '3 h par supérette, 1 par jour par joueur', '2', '1'],
+    ['Armurerie', '—', '—', '3', '2'],
+    ['Fleeca', '4', '1 tous les 3 jours par groupe', '4', '2'],
+    ['Bijouterie', '4', '1 tous les 3 jours par groupe', '6', '3'],
+    ['Cargo', '4', '1 tous les 3 jours par groupe', '—', '—'],
+    ['Humane Labs', '—', '—', '7', '4'],
+    ['Pacific Standard', '8', '1 par semaine par groupe', '8', '4']]),
+   `${co('cond', 'Bijouterie, Fleeca, cargo et Pacific : préviens le pôle illégal du staff et attends son accord avant de commencer.')}${co('info', 'Les otages sont de vrais joueurs, impliqués dans la scène, et les minimums sont réunis avant de commencer. Le matériel et la marche à suivre se découvrent en RP.')}` ] },
+  { id: 'vols', ic: 'car', t: "Vols et go-fast", lead: "Les petites activités illégales : go-fast, distributeurs et cambriolages.",
+   blocks: [
+   tbl(['Activité', 'Policiers en service', 'Délai'], [
+    ['Go-fast', '2', '6 h par joueur'],
+    ['Distributeur (ATM)', '2', '1 par jour par joueur'],
+    ['Cambriolage', '2', '1 par jour par joueur']]),
+   `${co('info', 'Go-fast : 15 minutes pour livrer, et un informateur peut prévenir la police.')}${co('info', 'Distributeurs et cambriolages préviennent toujours la police.')}${co('ok', 'Voler un véhicule civil pour une activité illégale.')}${co('no', 'Voler le véhicule d\'un joueur juste pour le cacher.')}` ] },
+ ]},
+ { g: 'Aide et dépannage', ic: 'help', pages: [
+  { id: 'se-connecter', ic: 'flag', t: "Se connecter", lead: "Tout ce qu'il faut pour rejoindre Simplicity la première fois.", blocks: [
+   `<div class="steps"><div><span><b>Installe GTA V</b>, version officielle (Steam, Epic Games ou Rockstar), et lance-le une fois.</span></div><div><span><b>Installe FiveM</b> depuis le site officiel <a href="https://fivem.net">fivem.net</a>.</span></div><div><span><b>Ouvre Discord</b> avant de lancer FiveM : le jeu reconnaît ainsi tes rôles.</span></div><div><span><b>Cherche « Simplicity »</b> dans la liste des serveurs FiveM et connecte-toi.</span></div><div><span><b>Patiente au premier chargement</b> : le jeu télécharge les éléments du serveur, c'est plus long la première fois.</span></div></div>`,
+   `${co('info', 'Ça bloque ? Commence par <a href="#vider-cache">vider ton cache</a>, puis <a href="#verifier-gta">vérifie tes fichiers GTA</a>.')}` ] },
+  { id: 'vider-cache', ic: 'help', t: "Vider son cache", lead: "La solution à la plupart des chargements bloqués, des textures étranges et des anciennes versions qui s'affichent.", blocks: [
+   `<div class="steps"><div><span><b>Ferme complètement FiveM.</b></span></div><div><span><b>Ouvre le dossier de FiveM</b> : touches <kbd class="k" style="height:24px;min-width:34px">Windows</kbd> + <kbd class="k" style="height:24px;min-width:26px">R</kbd>, puis colle <b>%localappdata%\\FiveM\\FiveM.app\\data</b> et valide.</span></div><div><span><b>Supprime</b> les dossiers <b>cache</b>, <b>server-cache</b> et <b>server-cache-priv</b>. Ne touche pas aux autres.</span></div><div><span><b>Relance FiveM</b> et reconnecte-toi : le premier chargement sera un peu plus long.</span></div></div>` ] },
+  { id: 'verifier-gta', ic: 'check', t: "Vérifier son GTA", lead: "Des fichiers de GTA abîmés provoquent crashs et erreurs. Le lanceur peut les réparer.", blocks: [
+   tbl(['Lanceur', 'Marche à suivre'], [['Steam', 'Bibliothèque → clic droit sur GTA V → Propriétés → Fichiers installés → Vérifier l\'intégrité des fichiers.'], ['Epic Games', 'Bibliothèque → les trois points sous GTA V → Gérer → Vérifier.'], ['Rockstar', 'Paramètres → Mes jeux installés → GTA V → Vérifier l\'intégrité.']]),
+   `${co('info', 'Laisse la vérification aller jusqu\'au bout, puis relance FiveM.')}` ] },
+  { id: 'textures', ic: 'video', t: "Textures qui ne chargent pas", lead: "Routes invisibles, bâtiments flous, objets qui apparaissent tard : voici quoi faire.", blocks: [
+   `<div class="steps"><div><span><b>Vide ton cache</b> FiveM. <a href="#vider-cache">Le guide</a></span></div><div><span><b>Baisse la qualité des textures</b> dans les paramètres graphiques de GTA.</span></div><div><span><b>Augmente le budget de textures</b> : dans FiveM, Paramètres → Jeu → « Extended texture budget ».</span></div><div><span><b>Ferme ce qui tourne à côté</b> : navigateur, enregistrement, autres jeux.</span></div><div><span><b>Mets à jour ta carte graphique</b> avec le logiciel de son fabricant.</span></div></div>`,
+   `${co('info', 'Toujours rien ? Ouvre un ticket avec ta configuration (carte graphique, mémoire) et une capture.')}` ] },
+ ]},
+ { g: 'Communauté', ic: 'heart', pages: [
+  { id: 'soutien', ic: 'heart', t: "Soutenir le serveur", lead: "Soutenir Simplicity aide à payer les serveurs et le développement. Ça n'achète jamais un avantage sur les autres joueurs.", blocks: [
+   `<h2 style="margin-top:8px">Rôle Soutien</h2><div class="prose"><p>Mets le tag du serveur sur ton profil Discord : le rôle Soutien t'est donné tout seul, et retiré si tu enlèves le tag. Il ouvre de petits plus en jeu :</p></div><div class="keys"><div class="key">Une aide de l'État un peu plus grande (+15 %)</div><div class="key">Deux burgers et deux eaux offerts chaque jour</div><div class="key">Une carte de remerciement à ton arrivée</div></div>${co('info', 'Garde Discord ouvert quand tu lances FiveM, pour que le jeu reconnaisse ton rôle.')}`,
+   `${co('no', 'Aucun soutien ne donne d\'armes, d\'immunité, de passe-droit face au staff ou de place réservée dans un métier.')}` ] },
+ ]},
+];
+
+// ─── rendu ───
+const PAGES = [];
+DOC.forEach((g) => g.pages.forEach((p) => { p.g = g.g; PAGES.push(p); }));
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const strip = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const aid = (p, a) => p.id + '-' + a.n;
+const pn = (p) => PAGES.indexOf(p) + 1;
+// numeros des regles ; les intertitres { h } ne comptent pas
+PAGES.forEach((p) => { let n = 0; (p.arts || []).forEach((a) => { if (!a.h) a.n = ++n; }); p.count = n; });
+let shut = {};
+try { shut = JSON.parse(localStorage.getItem('sc-wiki-shut') || '{}'); } catch (e) { shut = {}; }
+
+// categories repliees par defaut, sauf l'accueil et celle de la page ouverte
+const isShut = (g, gi, cur) => g.pages.some((p) => p.id === cur) ? false : (gi in shut ? shut[gi] : gi !== 0);
+function nav(cur) {
+  $('nav').innerHTML = DOC.map((g, gi) => `<div class="grp ${isShut(g, gi, cur) ? 'shut' : ''}" data-g="${gi}"><button>${I(g.ic)}${esc(g.g)}<svg class="i ch" viewBox="0 0 24 24">${IC.down}</svg></button><div class="items">${g.pages.map((p) => `<a href="#${p.id}" class="${p.id === cur ? 'on' : ''}">${I(p.ic)}${esc(p.t)}</a>`).join('')}</div></div>`).join('');
+}
+
+function rule(p, a) {
+  if (a.h) return `<h2 class="sec">${esc(a.h)}</h2>`;
+  const s = a.s ? `<span class="sn s${a.s[0]}">${a.s[1]}</span>` : '';
+  return `<details class="r" id="${aid(p, a)}"><summary><svg class="i ch" viewBox="0 0 24 24">${IC.chev}</svg><span class="num">${pn(p)}.${a.n}</span><span class="rt">${esc(a.t)}</span>${s}</summary><div class="rb">${a.b}<button class="cp" data-copy="${aid(p, a)}">${I('link')}Copier le lien de l'article ${pn(p)}.${a.n}</button></div></details>`;
+}
+
+function show(p, openId) {
+  const i = PAGES.indexOf(p), prev = PAGES[i - 1], next = PAGES[i + 1];
+  const crumb = `<div class="crumb">${esc(p.g)}<svg class="i" viewBox="0 0 24 24" style="width:12px">${IC.chev}</svg><b>${esc(p.t)}</b></div>`;
+  // accueil : la banniere entiere ; autres pages : son bas (jetee, plage) en bandeau, sans le texte
+  let h = p.id === 'accueil'
+    ? `<div class="hero"><img src="banniere.webp" alt="Règlement de Simplicity RP"></div>${crumb}<h1>${esc(p.t)}</h1><span class="streak"></span>`
+    : `<header class="cover"><img src="banniere.webp" alt=""><div class="in">${crumb}<h1>${esc(p.t)}</h1><span class="streak"></span></div></header>`;
+  h += `<p class="lead" style="margin-top:${p.id === 'accueil' ? 16 : 0}px">${esc(p.lead)}</p><div class="meta"><span class="upd">Mis à jour le 6 décembre 2026</span>${p.arts ? `<span class="pill">${p.count} ${p.unit || 'règles'}</span>` : ''}</div>`;
+  if (p.intro) h += p.intro;
+  if (p.arts) h += `<div class="bar2"><button id="all">Tout déplier</button></div><div class="rules">${p.arts.map((a) => rule(p, a)).join('')}</div>`;
+  // 'CATS' : la grille de toutes les categories (accueil)
+  if (p.blocks) h += p.blocks.map((b) => b === 'CATS' ? `<div class="cards cats">${DOC.map((g) => `<a href="#${g.pages[0].id}"><span class="ic">${I(g.ic)}</span><b>${esc(g.g)}</b><span class="d">${g.pages.map((x) => esc(x.t)).join(' · ')}</span><span class="to">${g.pages.length} page${g.pages.length > 1 ? 's' : ''} ${I('chev')}</span></a>`).join('')}</div>` : b).join('');
+  h += `<div class="pn">${prev ? `<a href="#${prev.id}"><small>Précédent</small>${esc(prev.t)}</a>` : ''}${next ? `<a class="nx" href="#${next.id}"><small>Suivant</small>${esc(next.t)}</a>` : ''}</div>`
+    + `<footer class="foot"><img src="logo.png" alt=""><div><b>Simplicity RP</b>Règlement officiel · s'applique à tous les joueurs dès leur première connexion.</div></footer>`;
+  $('main').innerHTML = h;
+  $('toc').innerHTML = p.arts ? `<h5>Sur cette page</h5>${p.arts.map((a) => a.h ? `<h6>${esc(a.h)}</h6>` : `<a href="#${aid(p, a)}">${pn(p)}.${a.n} ${esc(a.t)}</a>`).join('')}` : '';
+  document.title = p.t + ' · Wiki Simplicity RP';
+  nav(p.id);
+  const all = $('all');
+  if (all) all.onclick = () => { const d = [...document.querySelectorAll('details.r')]; const o = d.some((x) => !x.open); d.forEach((x) => { x.open = o; }); all.textContent = o ? 'Tout replier' : 'Tout déplier'; };
+  if (openId) { const d = $(openId); if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ block: 'start' }), 30); } } else scrollTo(0, 0);
+}
+
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  let p = PAGES.find((x) => x.id === h), openId = null;
+  if (!p) { const m = h.match(/^(.*)-(\d+)$/); if (m) { p = PAGES.find((x) => x.id === m[1]); if (p) openId = h; } }
+  show(p || PAGES[0], openId);
+  $('side').classList.remove('open');
+}
+
+// ─── recherche (Ctrl K) ───
+const IDX = [];
+PAGES.forEach((p) => {
+  (p.arts || []).forEach((a) => { if (!a.h) IDX.push({ p, id: aid(p, a), n: pn(p) + '.' + a.n + ' ', t: a.t, x: strip(a.b) }); });
+  (p.blocks || []).concat(p.intro ? [p.intro] : []).forEach((b) => IDX.push({ p, id: p.id, n: '', t: p.t, x: strip(b) }));
+});
+const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const hl = (s, q) => { const i = norm(s).indexOf(q); return i < 0 ? esc(s) : esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + q.length)) + '</mark>' + esc(s.slice(i + q.length)); };
+let sel = 0;
+function find() {
+  const raw = $('q').value, q = norm(raw.trim());
+  if (q.length < 2) { $('res').innerHTML = `<div class="em">Tape au moins deux lettres : « freekill », « pneus », « loyer »…</div>`; return; }
+  const hits = IDX.filter((r) => norm(r.t + ' ' + r.x).includes(q)).slice(0, 25);
+  sel = 0;
+  $('res').innerHTML = hits.length ? hits.map((r, k) => { const xi = norm(r.x).indexOf(q); let st = Math.max(0, xi - 50); if (st > 0) { const sp = r.x.indexOf(' ', st); if (sp > -1 && sp < xi) st = sp + 1; } const sn = xi < 0 ? r.x.slice(0, 120) : r.x.slice(st, xi + 90); return `<a href="#${r.id}" class="${k === 0 ? 'sel' : ''}"><small>${esc(r.p.g)} · ${esc(r.p.t)}</small><b>${esc(r.n)}${hl(r.t, q)}</b><br>${hl(sn, q)}…</a>`; }).join('') : `<div class="em">Aucune règle ne parle de ça. Essaie un autre mot, ou ouvre un ticket.</div>`;
+}
+function openSearch() { $('modal').classList.add('on'); $('q').value = ''; find(); setTimeout(() => $('q').focus(), 20); }
+function closeSearch() { $('modal').classList.remove('on'); }
+
+// ─── evenements ───
+addEventListener('hashchange', () => { closeSearch(); route(); });
+$('sb').onclick = openSearch;
+$('q').addEventListener('input', find);
+$('modal').addEventListener('click', (e) => { if (e.target.id === 'modal' || e.target.closest('.res a')) closeSearch(); });
+addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); return; }
+  if (!$('modal').classList.contains('on')) return;
+  const l = [...document.querySelectorAll('.res a')];
+  if (e.key === 'Escape') closeSearch();
+  else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && l.length) { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + l.length) % l.length; l.forEach((a, k) => a.classList.toggle('sel', k === sel)); l[sel].scrollIntoView({ block: 'nearest' }); }
+  else if (e.key === 'Enter' && l[sel]) { e.preventDefault(); location.hash = l[sel].getAttribute('href').slice(1); closeSearch(); }
+});
+$('mb').onclick = () => $('side').classList.toggle('open');
+$('nav').addEventListener('click', (e) => {
+  const b = e.target.closest('.grp>button');
+  if (!b) return;
+  const g = b.parentElement, gi = g.dataset.g;
+  g.classList.toggle('shut');
+  shut[gi] = g.classList.contains('shut');
+  try { localStorage.setItem('sc-wiki-shut', JSON.stringify(shut)); } catch (er) {}
+});
+let tt = null;
+document.addEventListener('click', (e) => {
+  const c = e.target.closest('[data-copy]');
+  if (!c) return;
+  const url = location.href.split('#')[0] + '#' + c.dataset.copy;
+  const done = () => { $('toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('toast').classList.remove('on'), 1600); };
+  const fall = () => { history.replaceState(null, '', '#' + c.dataset.copy); done(); };
+  if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, fall); else fall();
+});
+route();
+}
+</script>
+</body>
+</html>
